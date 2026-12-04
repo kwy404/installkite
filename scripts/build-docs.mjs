@@ -559,7 +559,7 @@ for (const f of readdirSync(join(docs, 'app')).filter((f) => /\.(html|css|js)$/.
   entries.push({ url: `app/${f}`, revision: ik.revisionOf(readFileSync(join(docs, 'app', f))) });
 }
 entries.sort((a, b) => (a.url < b.url ? -1 : 1));
-files['sw.js'] = ik.generateServiceWorker(entries, { navigationTimeout: 2500 }, { version: ik.VERSION });
+files['sw.js'] = ik.generateServiceWorker(entries, { navigationTimeout: 2500, skipWaiting: true }, { version: ik.VERSION });
 
 // ---------- House rules ----------
 
