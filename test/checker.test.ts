@@ -71,6 +71,16 @@ describe('normalizeSiteUrl', () => {
     expect(normalizeSiteUrl('http://example.com')).toBe('http://example.com/');
   });
 
+  it('uses http for dev servers on the local network', () => {
+    expect(normalizeSiteUrl('192.168.0.5:3000')).toBe('http://192.168.0.5:3000/');
+    expect(normalizeSiteUrl('10.0.0.12:5173/app/')).toBe('http://10.0.0.12:5173/app/');
+    expect(normalizeSiteUrl('172.20.1.4:8080')).toBe('http://172.20.1.4:8080/');
+    expect(normalizeSiteUrl('my-laptop.local:4321')).toBe('http://my-laptop.local:4321/');
+    expect(normalizeSiteUrl('127.0.1.1:8000')).toBe('http://127.0.1.1:8000/');
+    expect(normalizeSiteUrl('172.32.0.1')).toBe('https://172.32.0.1/');
+    expect(normalizeSiteUrl('8.8.8.8')).toBe('https://8.8.8.8/');
+  });
+
   it('explains what is not a website address', () => {
     expect(() => normalizeSiteUrl('   ')).toThrow(/type the address/);
     expect(() => normalizeSiteUrl('mailto:me@example.com')).toThrow(/not a website address/);

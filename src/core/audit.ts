@@ -467,12 +467,15 @@ function summarize(url: string, mode: 'local' | 'remote', checks: Check[]): Doct
   };
 }
 
-const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\]|[^/]+\.localhost)(:\d+)?$/i;
+// Hosts that dev servers answer over plain http: loopback, *.localhost,
+// mDNS names (*.local) and private network addresses (10/8, 172.16/12,
+// 192.168/16), as when a phone on the same Wi-Fi opens a laptop's dev server.
+const LOCAL = /^(localhost|127(?:\.\d{1,3}){3}|\[::1\]|[^/]+\.localhost|[^/]+\.local|10(?:\.\d{1,3}){3}|192\.168(?:\.\d{1,3}){2}|172\.(?:1[6-9]|2\d|3[01])(?:\.\d{1,3}){2})(:\d+)?$/i;
 
 /**
  * Turns what people paste into a site URL: trims spaces, quotes and angle
  * brackets, drops a view-source: prefix and adds https:// (http:// for
- * localhost) when the scheme is missing. Throws with a plain message when
+ * localhost and private network addresses) when the scheme is missing. Throws with a plain message when
  * it cannot be a website address.
  */
 export function normalizeSiteUrl(input: string): string {
