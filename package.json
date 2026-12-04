@@ -1,6 +1,6 @@
 {
   "name": "installkite",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Make a website installable and offline capable with one command.",
   "keywords": [
     "pwa",
@@ -10,7 +10,11 @@
     "icons",
     "install",
     "static site",
-    "cli"
+    "cli",
+    "progressive web app",
+    "add to home screen",
+    "offline first",
+    "manifest generator"
   ],
   "homepage": "https://kwy404.github.io/installkite/",
   "bugs": {
@@ -66,7 +70,7 @@
   "scripts": {
     "build": "node scripts/clean.mjs && tsup",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint . && node scripts/check-chars.mjs",
+    "lint": "eslint . && node scripts/check-chars.mjs && node scripts/check-i18n.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "size": "node scripts/size.mjs",

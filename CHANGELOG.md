@@ -4,6 +4,22 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-04
+
+### Changed
+
+- A new website in the style of an airmail post office: your site goes out as an airmail letter, every file init writes is a postage stamp whose value is its real size, and the service worker is poste restante. The home page is now in English, Portuguese, Spanish and Japanese, with a language switcher, hreflang links and a sitemap that lists every language. The docs, guides, generator and site checker stay in English.
+- The site has a light and a dark theme that follow the system until you pick one with the toggle; the picked theme also holds in browsers that force dark pages.
+- The color pickers, the display mode choice, the padding slider, the safe zone switch and the file tabs of the generator are custom, keyboard accessible controls (listbox, radio group, slider, switch and tabs) instead of native inputs.
+- The site icons come from glyphfox, and the mascot and scenes were redrawn. The social preview image was redrawn to match.
+- `npm run lint` also checks that the site translations have every key, and `npm run docs:links` now crawls the language pages and the site checker too.
+- CI uses the current majors of `actions/checkout` and `actions/setup-node` and also runs on Node 24.
+
+### Fixed
+
+- `installkite doctor 192.168.1.20:5173` (or `10.x`, `172.16.x` to `172.31.x`, `127.x`, `*.local` and `*.localhost`) now checks the dev server over http, like `localhost`. Before, addresses on the local network got https and the check failed to connect.
+- The docs build now writes the script that keeps the theme-color in step with the theme toggle and the forced dark guard of the offline page. They had only been added to the built files, so the next docs build dropped them.
+
 ## [0.2.0] - 2026-10-16
 
 ### Added
@@ -36,6 +52,7 @@ All notable changes to this project are documented in this file. The format is b
 - A typed Node API for every step.
 - The docs site with a live install demo, an in browser manifest and icon generator, docs and eight guides.
 
-[Unreleased]: https://github.com/kwy404/installkite/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/kwy404/installkite/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/kwy404/installkite/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/kwy404/installkite/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/kwy404/installkite/releases/tag/v0.1.0
