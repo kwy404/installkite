@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/kwy404/installkite@main/assets/mascot-dark.svg">
-    <img src="https://cdn.jsdelivr.net/gh/kwy404/installkite@main/assets/mascot.svg" width="150" alt="Skye, the installkite mascot: a kite shaped like an app icon with a tail of little download arrows">
+    <img src="https://cdn.jsdelivr.net/gh/kwy404/installkite@main/assets/mascot.svg" width="150" alt="Skye, the installkite mascot: a blue kite with an airmail border, carrying envelopes on her tail">
   </picture>
 </p>
 
@@ -19,8 +19,14 @@
   <a href="https://kwy404.github.io/installkite/">Website</a> &middot;
   <a href="https://kwy404.github.io/installkite/app/">Check a site</a> &middot;
   <a href="https://kwy404.github.io/installkite/generator.html">Icon generator</a> &middot;
-  <a href="https://kwy404.github.io/installkite/docs.html">Docs</a> &middot;
-  <a href="https://github.com/kwy404/installkite/blob/main/i18n/README.pt-BR.md">Português</a>
+  <a href="https://kwy404.github.io/installkite/docs.html">Docs</a>
+</p>
+
+<p align="center">
+  English &middot;
+  <a href="https://github.com/kwy404/installkite/blob/main/i18n/README.pt.md">Português</a> &middot;
+  <a href="https://github.com/kwy404/installkite/blob/main/i18n/README.es.md">Español</a> &middot;
+  <a href="https://github.com/kwy404/installkite/blob/main/i18n/README.ja.md">日本語</a>
 </p>
 
 Run `npx installkite init` in your site folder. It writes the web app manifest, every icon size from one PNG or SVG, a service worker with an offline page, and the head tags for your HTML. Browsers can then install your site on a phone or a computer, with its own icon and window, and open it without a network. Visitors who just browse see the same site as before.
@@ -59,7 +65,8 @@ The head tags go between `<!-- installkite:start -->` and `<!-- installkite:end 
 ```text
 npx installkite init        write everything and add the head tags
 npx installkite build       refresh the cached file list after a site build (--check for CI)
-npx installkite doctor      check the files on disk, or a live site with --url
+npx installkite doctor      check the files on disk
+npx installkite doctor <url> check a live site, for example example.com
 npx installkite icons <img> only the icon set
 npx installkite remove      take the installkite tags out of the HTML
 ```
@@ -89,6 +96,10 @@ See the [runtime API](https://kwy404.github.io/installkite/docs.html#runtime-api
 - The CLI reads PNG and SVG. The online generator also reads JPEG and WebP.
 - iPhone and iPad have no install prompt, and desktop Firefox does not install sites. The offline page still works there.
 
+## Website
+
+The [website](https://kwy404.github.io/installkite/) shows the before and after, every file init writes, and the site going offline. It has the [site checker](https://kwy404.github.io/installkite/app/), the [manifest and icon generator](https://kwy404.github.io/installkite/generator.html), the [docs](https://kwy404.github.io/installkite/docs.html) and guides. The home page is in English, Portuguese, Spanish and Japanese; the docs and guides are in English. The site installs itself with installkite, so it opens offline too.
+
 ## Guides
 
 - [What makes a website installable](https://kwy404.github.io/installkite/make-website-installable.html)
@@ -102,7 +113,7 @@ See the [runtime API](https://kwy404.github.io/installkite/docs.html#runtime-api
 
 ## Author
 
-Made by **Alexandre Kohler** ([GitHub](https://github.com/kwy404), [LinkedIn](https://www.linkedin.com/in/alexandre-silva-173687256/)). The website is built with [Monsoon](https://kwy404.github.io/monsoon/), and its interactive parts with [Voodoo.js](https://kwy404.github.io/Voodoo.js/).
+Made by **Alexandre Kohler** ([GitHub](https://github.com/kwy404), [LinkedIn](https://www.linkedin.com/in/alexandre-silva-173687256/)). The website is built with [Monsoon](https://kwy404.github.io/monsoon/), its interactive parts with [Voodoo.js](https://kwy404.github.io/Voodoo.js/) and its icons come from [glyphfox](https://github.com/kwy404/glyphfox).
 
 ## License
 

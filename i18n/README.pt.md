@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/kwy404/installkite@main/assets/mascot-dark.svg">
-    <img src="https://cdn.jsdelivr.net/gh/kwy404/installkite@main/assets/mascot.svg" width="150" alt="Skye, a mascote do installkite: uma pipa com formato de ícone de app e uma rabiola de setinhas de download">
+    <img src="https://cdn.jsdelivr.net/gh/kwy404/installkite@main/assets/mascot.svg" width="150" alt="Skye, a mascote do installkite: uma pipa azul com borda de correio aéreo, levando envelopes na rabiola">
   </picture>
 </p>
 
@@ -16,11 +16,17 @@
 </p>
 
 <p align="center">
-  <a href="https://kwy404.github.io/installkite/">Site</a> &middot;
+  <a href="https://kwy404.github.io/installkite/pt/">Site</a> &middot;
   <a href="https://kwy404.github.io/installkite/app/">Verificar um site</a> &middot;
   <a href="https://kwy404.github.io/installkite/generator.html">Gerador de ícones</a> &middot;
-  <a href="https://kwy404.github.io/installkite/docs.html">Documentação</a> &middot;
-  <a href="https://github.com/kwy404/installkite/blob/main/README.md">English</a>
+  <a href="https://kwy404.github.io/installkite/docs.html">Documentação</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/kwy404/installkite/blob/main/README.md">English</a> &middot;
+  Português &middot;
+  <a href="https://github.com/kwy404/installkite/blob/main/i18n/README.es.md">Español</a> &middot;
+  <a href="https://github.com/kwy404/installkite/blob/main/i18n/README.ja.md">日本語</a>
 </p>
 
 Rode `npx installkite init` na pasta do seu site. Ele escreve o web app manifest, todos os tamanhos de ícone a partir de um PNG ou SVG, um service worker com uma página offline e as tags do head do seu HTML. Assim os navegadores podem instalar o site no celular ou no computador, com ícone e janela próprios, e abri-lo sem rede. Quem só navega continua vendo o mesmo site.
@@ -59,7 +65,8 @@ As tags do head ficam entre `<!-- installkite:start -->` e `<!-- installkite:end
 ```text
 npx installkite init        escreve tudo e adiciona as tags do head
 npx installkite build       atualiza a lista de cache depois do build (--check para CI)
-npx installkite doctor      verifica os arquivos, ou um site publicado com --url
+npx installkite doctor      verifica os arquivos no disco
+npx installkite doctor <url> verifica um site publicado, por exemplo example.com
 npx installkite icons <img> só os ícones
 npx installkite remove      tira as tags do installkite do HTML
 ```
@@ -89,13 +96,24 @@ Veja a [API do runtime](https://kwy404.github.io/installkite/docs.html#runtime-a
 - A CLI lê PNG e SVG. O gerador online também lê JPEG e WebP.
 - iPhone e iPad não têm prompt de instalação, e o Firefox no desktop não instala sites. A página offline continua funcionando neles.
 
+## Site
+
+O [site](https://kwy404.github.io/installkite/pt/) mostra o antes e o depois, cada arquivo que o init escreve e o site funcionando offline. Ele tem o [verificador de sites](https://kwy404.github.io/installkite/app/), o [gerador de manifest e ícones](https://kwy404.github.io/installkite/generator.html), a [documentação](https://kwy404.github.io/installkite/docs.html) e guias. A página inicial está em inglês, português, espanhol e japonês; a documentação e os guias estão em inglês. O site se instala com o próprio installkite, então também abre offline.
+
+## Guias (em inglês)
+
+- [What makes a website installable](https://kwy404.github.io/installkite/make-website-installable.html)
+- [Installing a website on iPhone and iPad](https://kwy404.github.io/installkite/add-to-home-screen-ios.html)
+- [An offline page with a service worker](https://kwy404.github.io/installkite/service-worker-offline-page.html)
+- [App icon sizes and maskable icons](https://kwy404.github.io/installkite/pwa-icon-sizes.html)
+
 ## Mais de kwy404
 
 [Monsoon](https://kwy404.github.io/monsoon/), [Voodoo.js](https://kwy404.github.io/Voodoo.js/), [breakhound](https://kwy404.github.io/breakhound/), [vueleap](https://kwy404.github.io/vueleap/), [graphemely](https://kwy404.github.io/graphemely/), [numberparrot](https://kwy404.github.io/numberparrot/), [edgegoat](https://kwy404.github.io/edgegoat/), [cookieowl](https://kwy404.github.io/cookieowl/), [a11ymedic](https://kwy404.github.io/a11ymedic/), [fontsketch](https://kwy404.github.io/fontsketch/) e [kastor](https://kwy404.github.io/kastor/).
 
 ## Autor
 
-Feito por **Alexandre Kohler** ([GitHub](https://github.com/kwy404), [LinkedIn](https://www.linkedin.com/in/alexandre-silva-173687256/)). O site é feito com [Monsoon](https://kwy404.github.io/monsoon/), e as partes interativas com [Voodoo.js](https://kwy404.github.io/Voodoo.js/).
+Feito por **Alexandre Kohler** ([GitHub](https://github.com/kwy404), [LinkedIn](https://www.linkedin.com/in/alexandre-silva-173687256/)). O site é feito com [Monsoon](https://kwy404.github.io/monsoon/), as partes interativas com [Voodoo.js](https://kwy404.github.io/Voodoo.js/) e os ícones vêm do [glyphfox](https://github.com/kwy404/glyphfox).
 
 ## Licença
 
