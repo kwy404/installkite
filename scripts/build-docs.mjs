@@ -1,6 +1,7 @@
 // Builds the docs site in docs/ from the sources in site/.
 //   site/*.mjs          layout, home, generator, docs, guide templates, UI icons
-//   assets/art/         workshop scenes from scripts/build-art.mjs (npm run art)
+//   site/i18n/*.json    the strings of the home page and the chrome in en, pt, es, ja
+//   assets/art/         post office scenes from scripts/build-art.mjs (npm run art)
 //   site/guides/*.html  guide sources: a meta comment, then prose sections
 //   site/static/*       site.css, site.js, seasons.js and generator.js, copied as is
 //   assets/seasons/     the seasonal art from scripts/season-art.mjs
@@ -18,8 +19,8 @@ import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { DOC_SECTIONS, RECIPES, docsBody, docsJsonLd } from '../site/docs.mjs';
 import { generatorBody, generatorJsonLd } from '../site/generator.mjs';
-import { FAQ, homeBody, homeJsonLd } from '../site/home.mjs';
-import { GUIDES, SITE, esc, page } from '../site/layout.mjs';
+import { faqOf, homeBody, homeJsonLd } from '../site/home.mjs';
+import { CS_FORCE, GUIDES, HOMES, LANGS, SITE, THEME_COLOR_SYNC, esc, page, strings } from '../site/layout.mjs';
 import { UPDATED, guideBody, guideJsonLd, indexBody, indexJsonLd, notFoundBody } from '../site/pages.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -44,8 +45,8 @@ async function loadShiki() {
   throw new Error('shiki is not installed: npm install shiki, or keep a sibling graphemely checkout');
 }
 const shiki = await loadShiki();
-const LANGS = ['ts', 'js', 'tsx', 'json', 'html', 'css', 'bash', 'yaml', 'toml', 'php', 'blade', 'astro', 'text'];
-const highlighter = await shiki.createHighlighter({ themes: ['light-plus', 'dark-plus'], langs: LANGS.filter((l) => l !== 'text') });
+const CODE_LANGS = ['ts', 'js', 'tsx', 'json', 'html', 'css', 'bash', 'yaml', 'toml', 'php', 'blade', 'astro', 'text'];
+const highlighter = await shiki.createHighlighter({ themes: ['light-plus', 'dark-plus'], langs: CODE_LANGS.filter((l) => l !== 'text') });
 
 // ---------- Code frames ----------
 
@@ -320,33 +321,52 @@ const frames = {
   updateJs: frame("// The default toast says \"Refresh to update\". Or show your own:\ninstallkite.on('update', ({ apply }) => showMyBanner('A new version is ready', apply));", { lang: 'js', title: 'app.js' }),
 };
 
-codeId = 0;
-out['index.html'] = page(
-  {
-    kind: 'home',
-    path: '',
-    nav: '',
-    title: 'installkite: make any website installable and offline (PWA in one line)',
-    description: 'installkite makes a website installable and offline capable with one command.',
-    jsonld: homeJsonLd(),
-  },
-  homeBody({
-    guides,
-    frames,
-    initFiles,
-    sizes,
-    tests: testCount,
-    partFrames: {
-      manifest: frames.manifest,
-      icons: frames.icons,
-      sw: frames.sw,
-      offline: frames.offline,
-      head: frames.head,
-      install: frames.installHtml + frames.installJs,
-      update: frames.build + frames.updateJs,
+// The copy buttons of the code frames speak the page language.
+const localFrames = (T, html) =>
+  html.replace(/class="frame-copy" v-copy-from="([^"]+)" aria-label="Copy ([^"]*)">([\s\S]*?)<span>Copy<\/span>/g, (_, id, title, ic) => `class="frame-copy" v-copy-from="${id}" v-copy-label="${esc(T.chrome.copied)}" aria-label="${esc(T.chrome.copy)}: ${title}">${ic}<span>${esc(T.chrome.copy)}</span>`);
+
+// The home page in every language: en at the root, the others one folder down.
+const EN = strings('en');
+const T_ALL = Object.fromEntries(LANGS.map((l) => [l, l === 'en' ? EN : strings(l)]));
+for (const lang of LANGS) {
+  const T = T_ALL[lang];
+  const root = lang === 'en' ? '' : '../';
+  codeId = 0;
+  out[`${HOMES[lang]}index.html`] = localFrames(T, page(
+    {
+      kind: 'home',
+      T,
+      root,
+      path: HOMES[lang],
+      nav: '',
+      alternates: HOMES,
+      redirect: lang === 'en',
+      title: T.meta.title,
+      description: T.meta.description,
+      jsonld: homeJsonLd(T, HOMES[lang]),
     },
-  }),
-);
+    homeBody(
+      {
+        guides,
+        frames,
+        initFiles,
+        sizes,
+        tests: testCount,
+        partFrames: {
+          manifest: frames.manifest,
+          icons: frames.icons,
+          sw: frames.sw,
+          offline: frames.offline,
+          head: frames.head,
+          install: frames.installHtml + frames.installJs,
+          update: frames.build + frames.updateJs,
+        },
+      },
+      T,
+      root,
+    ),
+  ));
+}
 
 codeId = 100;
 out['generator.html'] = page(
@@ -379,7 +399,7 @@ for (const g of guides) {
   codeId = 0;
   out[`${g.meta.slug}.html`] = page(
     { kind: 'guide', path: `${g.meta.slug}.html`, nav: 'guides', ogType: 'article', title: g.meta.title, description: g.meta.description, jsonld: guideJsonLd(g.meta) },
-    guideBody({ ...g, body: renderBlocks(g.body) }, guides),
+    guideBody({ ...g, body: renderBlocks(g.body) }, guides, EN),
   );
 }
 
@@ -397,10 +417,10 @@ out['guides.html'] = page(
 
 // The 404 page is served at any missing path, so its links are rooted.
 // Only plain attributes: Voodoo bindings such as :href hold expressions, not URLs.
-const rootLinks = (html) => html.replace(/(\s)(href|src)="(?![a-z]+:|#|\/)([^"]*)"/g, (_, s, a, v) => `${s}${a}="/installkite/${v.replace(/^\.\//, '')}"`);
+const rootLinks = (html) => html.replace(/(\s)(href|src|data-href)="(?![a-z]+:|#|\/)([^"]*)"/g, (_, s, a, v) => `${s}${a}="/installkite/${v.replace(/^\.\//, '')}"`);
 out['404.html'] = rootLinks(
   page(
-    { kind: 'notfound', path: '404.html', noindex: true, title: 'Page not found | installkite', description: 'This page could not be found. Skye drifted off course. Head back to installkite.' },
+    { kind: 'notfound', path: '404.html', noindex: true, title: 'Page not found | installkite', description: 'There is no page at this address. Head back to installkite.' },
     notFoundBody(),
   ),
 );
@@ -409,7 +429,7 @@ out['404.html'] = rootLinks(
 
 const files = {};
 const source = ik.loadIconSource(readFileSync(join(root, 'assets', 'mascot-head.svg')), 'mascot-head.svg');
-const iconSet = ik.generateIcons(source, { background: '#fde5cf', themeColor: '#e0552f' });
+const iconSet = ik.generateIcons(source, { background: '#edf1f6', themeColor: '#2350a8' });
 for (const f of iconSet.files) files[f.path] = f.bytes;
 const shots = ['screenshot-wide.png', 'screenshot-narrow.png'].filter((f) => existsSync(join(docs, 'assets', f)));
 const manifest = ik.generateManifest({
@@ -417,8 +437,8 @@ const manifest = ik.generateManifest({
   shortName: 'installkite',
   description: 'Make any website installable and offline capable with one line.',
   lang: 'en',
-  themeColor: '#fffaf1',
-  backgroundColor: '#f7efe2',
+  themeColor: '#edf1f6',
+  backgroundColor: '#edf1f6',
   icons: iconSet.files,
   categories: ['developer', 'productivity'],
   shortcuts: [
@@ -430,19 +450,35 @@ const manifest = ik.generateManifest({
 });
 files['manifest.webmanifest'] = ik.stringifyManifest(manifest);
 const icon96 = iconSet.files.find((f) => f.path === 'icons/icon-96.png');
-files['offline.html'] = ik.generateOfflinePage({ name: 'installkite', themeColor: '#e0552f', backgroundColor: '#f7efe2', icon: `data:image/png;base64,${Buffer.from(icon96.bytes).toString('base64')}` });
+// The offline page keeps the chosen theme in forced dark browsers too.
+files['offline.html'] = ik
+  .generateOfflinePage({ name: 'installkite', themeColor: '#2350a8', backgroundColor: '#edf1f6', icon: `data:image/png;base64,${Buffer.from(icon96.bytes).toString('base64')}` })
+  .replace('<head>', `<head>${CS_FORCE}`);
 files['installkite.js'] = readFileSync(join(root, 'dist', 'installkite.min.js'), 'utf8');
-const headOpts = (base) => ({ base, appName: 'installkite', themeColor: '#fffaf1', themeColorDark: '#1d1a2b', svgIcon: 'icons/icon.svg', runtime: 'installkite.js', sw: 'sw.js', runtimeAttrs: { offline: 'badge' } });
-for (const [name, html] of Object.entries(out)) files[name] = ik.injectHead(html, headOpts(name === '404.html' ? '/installkite/' : './')).html;
+const headOpts = (base) => ({ base, appName: 'installkite', themeColor: '#edf1f6', themeColorDark: '#0e1522', svgIcon: 'icons/icon.svg', runtime: 'installkite.js', sw: 'sw.js', runtimeAttrs: { offline: 'badge' } });
+// The theme-color metas follow the theme picked with the toggle, not only the system one.
+const syncThemeColor = (html) => html.replace(/(<meta name="theme-color"[^>]*media="\(prefers-color-scheme: dark\)">)/, `$1\n${THEME_COLOR_SYNC}`);
+for (const [name, html] of Object.entries(out)) {
+  const base = name === '404.html' ? '/installkite/' : name.includes('/') ? '../' : './';
+  files[name] = syncThemeColor(ik.injectHead(html, headOpts(base)).html);
+}
 
 // ---------- Search index, sitemap, schema ----------
 
-const search = [];
-search.push({ kind: 'Page', title: 'Before and after', sub: 'A website becoming an app', url: './#demo' });
-search.push({ kind: 'Page', title: 'Site checker', sub: 'Paste a URL and see what it is missing', url: 'app/' });
-search.push({ kind: 'Page', title: 'Manifest and icon generator', sub: 'Drop a logo, download a zip', url: 'generator.html' });
-search.push({ kind: 'Page', title: 'Docs', sub: 'CLI, config, runtime, service worker', url: 'docs.html' });
-search.push({ kind: 'Page', title: 'Guides', sub: 'Every guide', url: 'guides.html' });
+// One index per language: the pages and the home FAQ are translated, the
+// docs and the guides (English only) are listed in English.
+const searchOf = (T) => {
+  const home = HOMES[T.lang];
+  const f = T.foot.links;
+  const list = [];
+  list.push({ kind: 'Page', title: f.demo, sub: T.ba.afterTitle, url: `${home}#demo` });
+  list.push({ kind: 'Page', title: f.app, sub: T.tools.items[0].d.replace(/<[^>]+>/g, ''), url: 'app/' });
+  list.push({ kind: 'Page', title: f.generator, sub: T.tools.items[1].t, url: 'generator.html' });
+  list.push({ kind: 'Page', title: f.docs, sub: 'CLI, config, runtime, service worker', url: 'docs.html' });
+  list.push({ kind: 'Page', title: T.foot.guides, sub: T.guides.lead, url: 'guides.html' });
+  return list;
+};
+const search = searchOf(EN);
 for (const [id, t] of DOC_SECTIONS) search.push({ kind: id.includes('init') || id.includes('build') || id.includes('doctor') ? 'Command' : 'Docs', title: t, sub: 'Docs', url: `docs.html#${id}` });
 for (const r of RECIPES) search.push({ kind: 'Recipe', title: r.name, sub: 'Framework recipe', url: `docs.html#recipe-${r.id}` });
 for (const g of GUIDES) {
@@ -451,13 +487,28 @@ for (const g of GUIDES) {
   for (const m of src.body.matchAll(/<section id="([^"]+)"><h2>([\s\S]*?)<\/h2>/g)) search.push({ kind: 'Section', title: m[2].replace(/<[^>]+>/g, ''), sub: g.short, url: `${g.slug}.html#${m[1]}` });
   for (const f of src.meta.faq) search.push({ kind: 'Question', title: f.q.replace(/<[^>]+>/g, ''), sub: g.short, url: `${g.slug}.html#faq` });
 }
-for (const [q] of FAQ) search.push({ kind: 'Question', title: q, sub: 'Home FAQ', url: './#faq' });
+for (const [q] of faqOf(EN)) search.push({ kind: 'Question', title: q, sub: 'Home FAQ', url: './#faq' });
+// The translated indexes: their own pages, guide titles and FAQ, then the English docs entries.
+const searchLang = {};
+for (const lang of LANGS.slice(1)) {
+  const T = T_ALL[lang];
+  const list = searchOf(T);
+  for (const g of GUIDES) list.push({ kind: 'Guide', title: T.guides.items[g.slug].title, sub: T.guides.items[g.slug].desc, url: `${g.slug}.html` });
+  for (const [q] of faqOf(T)) list.push({ kind: 'Question', title: q.replace(/<[^>]+>/g, ''), sub: T.faq.h2, url: `${HOMES[lang]}#faq` });
+  for (const e of search) if (e.kind !== 'Page' && e.kind !== 'Question' && e.kind !== 'Guide') list.push(e);
+  searchLang[`search-${lang}.json`] = `${JSON.stringify(list)}\n`;
+}
 
 // The site checker in docs/app/ is written by hand, not by this build.
-const urls = ['', ...(existsSync(join(docs, 'app', 'index.html')) ? ['app/'] : []), 'generator.html', 'docs.html', 'guides.html', ...GUIDES.map((g) => `${g.slug}.html`)];
+const urls = [...Object.values(HOMES), ...(existsSync(join(docs, 'app', 'index.html')) ? ['app/'] : []), 'generator.html', 'docs.html', 'guides.html', ...GUIDES.map((g) => `${g.slug}.html`)];
+const homeAlts = Object.entries(HOMES)
+  .map(([l, u]) => `<xhtml:link rel="alternate" hreflang="${T_ALL[l].htmlLang}" href="${SITE}${u}"/>`)
+  .concat(`<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}"/>`)
+  .join('');
+const isHome = (u) => Object.values(HOMES).includes(u);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${UPDATED}</lastmod><changefreq>${u ? 'monthly' : 'weekly'}</changefreq><priority>${u === '' ? '1.0' : u.endsWith('generator.html') || u === 'docs.html' ? '0.9' : '0.8'}</priority></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${UPDATED}</lastmod>${isHome(u) ? homeAlts : ''}<changefreq>${isHome(u) ? 'weekly' : 'monthly'}</changefreq><priority>${u === '' ? '1.0' : isHome(u) || u.endsWith('generator.html') || u === 'docs.html' ? '0.9' : '0.8'}</priority></url>`).join('\n')}
 </urlset>
 `;
 
@@ -529,6 +580,7 @@ const schema = {
 
 Object.assign(files, {
   'search.json': `${JSON.stringify(search)}\n`,
+  ...searchLang,
   'sitemap.xml': sitemap,
   'robots.txt': `User-agent: *\nAllow: /\nDisallow: /404.html\nDisallow: /offline.html\n\nSitemap: ${SITE}sitemap.xml\n`,
   'config.schema.json': `${JSON.stringify(schema, null, 2)}\n`,
@@ -550,7 +602,7 @@ for (const id of readdirSync(join(root, 'assets', 'seasons'))) {
 }
 
 // The service worker, over the final files.
-const PRECACHE = /\.(html|css|js|webmanifest|svg)$|^icons\/icon-(192|512)\.png$|^favicon|^apple-touch-icon|^search\.json$/;
+const PRECACHE = /\.(html|css|js|webmanifest|svg)$|^icons\/icon-(192|512)\.png$|^favicon|^apple-touch-icon|^search(-[a-z]+)?\.json$/;
 const entries = Object.entries(files)
   .filter(([name]) => PRECACHE.test(name) && !name.startsWith('assets/seasons/') && name !== 'sw.js' && name !== '404.html')
   .map(([name, content]) => ({ url: name, revision: ik.revisionOf(content) }));
@@ -600,6 +652,7 @@ if (check) {
   console.log('docs/ is up to date');
 } else {
   rmSync(join(docs, 'icons'), { recursive: true, force: true });
+  rmSync(join(docs, 'assets', 'art'), { recursive: true, force: true });
   for (const [name, content] of Object.entries(files)) {
     mkdirSync(join(docs, name, '..'), { recursive: true });
     writeFileSync(join(docs, name), content);

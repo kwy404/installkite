@@ -1,71 +1,112 @@
-// Shared page chrome for the installkite site, the paper kite workshop: the
-// head, the pinked paper top bar, the search dialog, Skye on her scroll
-// string and the paper hills footer. Used by scripts/build-docs.mjs.
+// Shared page chrome for the installkite site, the airmail post office: the
+// head, the counter top bar with its airmail chevron edge, the language
+// switcher, the search dialog, Skye flying her letter in the margin and the
+// post office footer. Pages in pt, es and ja live one folder down, so every
+// relative URL goes through `p.root`. Used by scripts/build-docs.mjs.
+import { readFileSync } from 'node:fs';
 import { icon, sprite } from './ui.mjs';
 
 export const SITE = 'https://kwy404.github.io/installkite/';
+export const VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
 export const MONSOON_CSS = 'https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css';
-export const VOODOO_JS = 'https://cdn.jsdelivr.net/npm/voodoojs@1.0.0/dist/voodoo.full.min.js';
-export const FONTS = 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Kalam:wght@400;700&display=swap';
+export const VOODOO_JS = 'https://cdn.jsdelivr.net/npm/voodoojs@1.1.0/dist/voodoo.full.min.js';
+export const FONTS = 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500..800;1,6..96,500..700&family=Courier+Prime:wght@400;700&family=Schibsted+Grotesk:wght@400..800&display=swap';
 export const GITHUB = 'https://github.com/kwy404/installkite';
 export const NPM = 'https://www.npmjs.com/package/installkite';
 export const AUTHOR_GH = 'https://github.com/kwy404';
 export const AUTHOR_IN = 'https://www.linkedin.com/in/alexandre-silva-173687256/';
+export const LANGS = ['en', 'pt', 'es', 'ja'];
+/** The home page of each language, relative to the site root. */
+export const HOMES = { en: '', pt: 'pt/', es: 'es/', ja: 'ja/' };
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/** The guides, in reading order. `icon` names an icon from the art set, `art` a workshop scene. */
+/** The strings of one language (site/i18n/<lang>.json). */
+export function strings(lang) {
+  return JSON.parse(readFileSync(new URL(`./i18n/${lang}.json`, import.meta.url), 'utf8'));
+}
+/** Fills $name placeholders. */
+export const fill = (s, vars) => String(s).replace(/\$([a-z]+)/g, (m, k) => (k in vars ? vars[k] : m));
+
+/** The guides, in reading order. `icon` names a glyph, `art` a post office scene. */
 export const GUIDES = [
-  { slug: 'make-website-installable', short: 'Making a site installable', icon: 'install', art: 'meadow', topic: 'install' },
-  { slug: 'add-to-home-screen-ios', short: 'iPhone and iPad', icon: 'ios-share', art: 'fold', topic: 'install' },
-  { slug: 'service-worker-offline-page', short: 'Offline page', icon: 'offline', art: 'cut-string', topic: 'offline' },
-  { slug: 'pwa-icon-sizes', short: 'Icon sizes', icon: 'icons', art: 'cutting-mat', topic: 'basics' },
+  { slug: 'make-website-installable', short: 'Making a site installable', icon: 'phone', art: 'airmail', topic: 'install' },
+  { slug: 'add-to-home-screen-ios', short: 'iPhone and iPad', icon: 'mail-open', art: 'mailbox', topic: 'install' },
+  { slug: 'service-worker-offline-page', short: 'Offline page', icon: 'wifi-off', art: 'telegraph', topic: 'offline' },
+  { slug: 'pwa-icon-sizes', short: 'Icon sizes', icon: 'image', art: 'loupe', topic: 'basics' },
 ];
 
 export const MORE = [
-  ['Monsoon', 'https://kwy404.github.io/monsoon/', 'Utility-first CSS with no build step'],
-  ['Voodoo.js', 'https://kwy404.github.io/Voodoo.js/', 'Reactive attributes for plain HTML'],
-  ['breakhound', 'https://kwy404.github.io/breakhound/', 'Find bugs in any JS library'],
-  ['vueleap', 'https://kwy404.github.io/vueleap/', 'Vue 2 to Vue 3 migration'],
-  ['graphemely', 'https://kwy404.github.io/graphemely/', 'Grapheme aware string utilities'],
-  ['numberparrot', 'https://kwy404.github.io/numberparrot/', 'Parse localized numbers'],
-  ['edgegoat', 'https://kwy404.github.io/edgegoat/', 'Edge case inputs for testing'],
-  ['cookieowl', 'https://kwy404.github.io/cookieowl/', 'Cookie consent that blocks trackers'],
-  ['a11ymedic', 'https://kwy404.github.io/a11ymedic/', 'WCAG checks with exact HTML fixes'],
-  ['fontsketch', 'https://kwy404.github.io/fontsketch/', 'Turn your handwriting into a font'],
-  ['kastor', 'https://kwy404.github.io/kastor/', 'TypeScript ORM for almost every database'],
+  ['Monsoon', 'https://kwy404.github.io/monsoon/'],
+  ['Voodoo.js', 'https://kwy404.github.io/Voodoo.js/'],
+  ['glyphfox', 'https://kwy404.github.io/glyphfox/'],
+  ['breakhound', 'https://kwy404.github.io/breakhound/'],
+  ['vueleap', 'https://kwy404.github.io/vueleap/'],
+  ['graphemely', 'https://kwy404.github.io/graphemely/'],
+  ['numberparrot', 'https://kwy404.github.io/numberparrot/'],
+  ['edgegoat', 'https://kwy404.github.io/edgegoat/'],
+  ['cookieowl', 'https://kwy404.github.io/cookieowl/'],
+  ['a11ymedic', 'https://kwy404.github.io/a11ymedic/'],
+  ['fontsketch', 'https://kwy404.github.io/fontsketch/'],
+  ['kastor', 'https://kwy404.github.io/kastor/'],
 ];
 
-const THEME_SNIPPET = `<script>(function(){try{var t=localStorage.getItem('voodoo:theme');if(t&&t.charAt(0)==='"')t=JSON.parse(t);var r=document.documentElement;if(t==='light'||t==='dark'){r.setAttribute('data-theme',t);r.style.colorScheme=t}else{r.removeAttribute('data-theme')}}catch(e){}})();</script>`;
+// Forced dark browsers (Opera GX, Chromium auto dark, Samsung Internet) repaint
+// light pages unless the page says "only light" or "only dark". This keeps the
+// meta tag and the inline color-scheme in step with the resolved theme.
+export const CS_FORCE = `<script>/*cs-force*/(function(){var r=document.documentElement,q=matchMedia('(prefers-color-scheme: light)');function t(){var a=r.getAttribute('data-theme');if(a==='light'||a==='dark')return a;return q.matches?'light':'dark'}function p(){var c='only '+t(),m=document.querySelectorAll('meta[name=color-scheme]'),i;if(r.style.colorScheme!==c)r.style.colorScheme=c;if(!m.length&&document.head){var n=document.createElement('meta');n.name='color-scheme';document.head.appendChild(n);m=[n]}for(i=0;i<m.length;i++)if(m[i].content!==c)m[i].content=c}var z=document.createElement('style');z.textContent=':root[data-theme=light],:root.light{color-scheme:only light!important}:root[data-theme=dark],:root.dark{color-scheme:only dark!important}';(document.head||r).appendChild(z);p();new MutationObserver(p).observe(r,{attributes:true,attributeFilter:['data-theme','style']});if(q.addEventListener)q.addEventListener('change',p);document.addEventListener('DOMContentLoaded',p)})();</script>`;
+
+// The theme-color metas carry media queries for the system theme; this makes
+// them follow the theme picked with the toggle as well.
+export const THEME_COLOR_SYNC = `<script>(function(){var r=document.documentElement,m=document.querySelectorAll('meta[name="theme-color"]'),c=[],d,l,i;for(i=0;i<m.length;i++){c.push(m[i].content);var q=m[i].media||"";if(/dark/.test(q))d=m[i].content;else if(/light/.test(q))l=m[i].content}function s(){var t=r.getAttribute("data-theme");for(var j=0;j<m.length;j++)m[j].content=t==="dark"&&d?d:t==="light"&&l?l:c[j]}s();new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]})})();</script>`;
+
+const THEME_SNIPPET = `<script>(function(){try{var t=localStorage.getItem('voodoo:theme');if(t&&t.charAt(0)==='"')t=JSON.parse(t);var r=document.documentElement;if(t==='light'||t==='dark'){r.setAttribute('data-theme',t);r.style.colorScheme='only '+t}else{r.removeAttribute('data-theme')}}catch(e){}})();</script>`;
+
+// First visit to the English home: go to the visitor's language if the site
+// has it. A choice made with the switcher is remembered and always wins.
+const LANG_REDIRECT = `<script>(function(){try{if(localStorage.getItem('ik:lang'))return;var l=(navigator.languages&&navigator.languages[0]||navigator.language||'').toLowerCase().slice(0,2);localStorage.setItem('ik:lang',l==='pt'||l==='es'||l==='ja'?l:'en');if(l==='pt'||l==='es'||l==='ja')location.replace(l+'/'+location.hash)}catch(e){}})();</script>`;
 
 /** The document head. The installkite block is injected later (the site installs itself). */
 export function head(p) {
+  const T = p.T;
+  const R = p.root || '';
   const url = SITE + (p.path || '');
   const ld = p.jsonld ? `\n<script type="application/ld+json">\n${JSON.stringify(p.jsonld, null, 2)}\n</script>` : '';
   // Page modules that register Voodoo globals start Voodoo themselves (data-start-later).
-  const extra = (p.scripts || []).map((s) => `\n<script type="module" src="${s}" data-start-later></script>`).join('');
+  const extra = (p.scripts || []).map((s) => `\n<script type="module" src="${R}${s}" data-start-later></script>`).join('');
+  const alts = p.alternates
+    ? `${Object.entries(p.alternates)
+        .map(([l, path]) => `\n<link rel="alternate" hreflang="${strings(l).htmlLang}" href="${SITE}${path}">`)
+        .join('')}\n<link rel="alternate" hreflang="x-default" href="${SITE}${p.alternates.en}">`
+    : '';
+  const ogAlts = p.alternates
+    ? Object.keys(p.alternates)
+        .filter((l) => l !== T.lang)
+        .map((l) => `\n<meta property="og:locale:alternate" content="${strings(l).ogLocale}">`)
+        .join('')
+    : '';
   return `<!doctype html>
-<html lang="en">
-<head><script>/*cs-force*/(function(){var r=document.documentElement,q=matchMedia('(prefers-color-scheme: light)'),L={'colmeia-clara':1,papel:1};function t(){var s=r.getAttribute('data-site-theme');if(s)return L[s]?'light':'dark';var a=r.getAttribute('data-theme');if(a==='light'||a==='dark')return a;return q.matches?'light':'dark'}function p(){var c='only '+t(),m=document.querySelectorAll('meta[name=color-scheme]'),i;if(r.style.colorScheme!==c)r.style.colorScheme=c;if(!m.length&&document.head){var n=document.createElement('meta');n.name='color-scheme';document.head.appendChild(n);m=[n]}for(i=0;i<m.length;i++)if(m[i].content!==c)m[i].content=c}var z=document.createElement('style');z.textContent=':root[data-theme=light],:root.light{color-scheme:only light!important}:root[data-theme=dark],:root.dark{color-scheme:only dark!important}:root[data-site-theme=colmeia-clara],:root[data-site-theme=papel]{color-scheme:only light!important}';(document.head||r).appendChild(z);p();new MutationObserver(p).observe(r,{attributes:true,attributeFilter:['data-theme','data-site-theme','style']});if(q.addEventListener)q.addEventListener('change',p);document.addEventListener('DOMContentLoaded',p)})();</script>
+<html lang="${T.htmlLang}">
+<head>${CS_FORCE}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-${THEME_SNIPPET}
-<script src="seasons.js"></script>
+${THEME_SNIPPET}${p.redirect ? `\n${LANG_REDIRECT}` : ''}
+<script src="${R}seasons.js"></script>
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.description)}">
-${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
+${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}${alts}
 <meta name="author" content="Alexandre Kohler">
 <meta property="og:type" content="${p.ogType || 'website'}">
 <meta property="og:site_name" content="installkite">
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="${T.ogLocale}">${ogAlts}
 <meta property="og:title" content="${esc(p.title)}">
 <meta property="og:description" content="${esc(p.description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="installkite: make any website installable and offline capable with one line">
+<meta property="og:image:alt" content="${esc(T.meta.ogAlt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(p.title)}">
 <meta name="twitter:description" content="${esc(p.description)}">
@@ -75,109 +116,153 @@ ${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${MONSOON_CSS}">
 <link rel="stylesheet" href="${FONTS}">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="${R}site.css">
 <script src="${VOODOO_JS}" data-manual defer></script>
-<script type="module" src="site.js"></script>${extra}${ld}
+<script type="module" src="${R}site.js"></script>${extra}${ld}
 </head>`;
 }
 
+/** Strings the browser scripts need, as a JSON island read by site.js. */
+function clientStrings(T) {
+  const c = T.chrome;
+  const data = {
+    lang: T.lang,
+    kinds: c.kinds,
+    copied: c.copied,
+    season: c.season,
+    seasonOn: c.seasonOn,
+    seasonOff: c.seasonOff,
+    seasonNames: c.seasonNames,
+    ba: { sayBefore: T.ba.sayBefore, sayAfter: T.ba.sayAfter },
+    offline: { sayCut: T.offline.sayCut, sayTied: T.offline.sayTied, saySpecials: T.offline.saySpecials },
+  };
+  return `<script type="application/json" id="ik-strings">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+}
+
 const NAV = [
-  ['demo', 'Demo', './#demo'],
-  ['app', 'Check a site', 'app/'],
-  ['generator', 'Generator', 'generator.html'],
-  ['docs', 'Docs', 'docs.html'],
-  ['guides', 'Guides', 'guides.html'],
+  ['demo', '#demo'],
+  ['app', 'app/'],
+  ['generator', 'generator.html'],
+  ['docs', 'docs.html'],
+  ['guides', 'guides.html'],
 ];
 
-/** The sticky top bar: a strip of paper with a pinked bottom edge. */
-export function topbar(current = '') {
-  const links = NAV.map(([key, label, href]) => `<a href="${href}" class="top-link"${key === current ? ' aria-current="page"' : ''}>${label}</a>`).join('');
-  return `<a href="#main" class="skip-link">Skip to content</a>
-<header class="topbar" v-data="{ open: false }" @keydown.escape="open = false">
-  <div class="wrap topbar-in">
-    <a href="./" class="brand" aria-label="installkite home"><img src="assets/mascot-head.svg" width="34" height="34" alt=""><span class="brand-name">install<b>kite</b></span></a>
-    <nav id="topnav" class="topnav" :class="{ 'is-open': open }" aria-label="Main" @click="open = false">${links}</nav>
-    <div class="top-right">
-      <button type="button" class="install-site" data-installkite-install hidden>${icon('download')}<span>Install this site</span></button>
-      <button type="button" class="search-btn" data-search-open v-hotkey="mod+k" aria-haspopup="dialog" aria-label="Search the site">${icon('search')}<span class="search-label">Search</span><kbd class="kbd kbd-sm">Ctrl K</kbd></button>
-      <a href="${GITHUB}" class="icon-btn" aria-label="installkite on GitHub">${icon('github')}</a>
-      <button type="button" class="icon-btn theme-btn" v-theme-toggle aria-label="Switch theme" title="light or dark theme">${icon('system', 'ic ti-system')}${icon('sun', 'ic ti-light')}${icon('moon', 'ic ti-dark')}</button>
-      <button type="button" class="icon-btn nav-btn" aria-controls="topnav" :aria-expanded="open ? 'true' : 'false'" aria-expanded="false" @click="open = !open" aria-label="Menu">${icon('menu')}</button>
+/** A link to the home of the current language, with an anchor. */
+const homeLink = (p, hash = '') => `${p.home ?? './'}${hash}`;
+
+/** The language switcher: a button and a listbox (Voodoo state, keyboard per WAI-ARIA). */
+function langSwitch(p) {
+  const T = p.T;
+  // Pages that exist only in English switch to the home page of each language.
+  const to = p.alternates || HOMES;
+  const opts = LANGS.map((l, i) => {
+    const S = l === T.lang ? T : strings(l);
+    const href = `${p.root || ''}${to[l]}` || './';
+    return `<li role="option" id="lang-${l}" class="ik-lang-opt" data-href="${href}" data-lang="${l}" lang="${S.htmlLang}" aria-selected="${l === T.lang}" :class="{ 'is-active': L.active === ${i} }" @click="langGo(${i})" @mousemove="L.active = ${i}"><span class="ik-lang-code">${l.toUpperCase()}</span><span class="ik-lang-name">${esc(S.langName)}</span>${l === T.lang ? icon('check', 'ic ik-lang-check') : ''}</li>`;
+  }).join('');
+  return `<div class="ik-lang" @keydown.escape="langClose(true)" v-click-outside="langClose()">
+      <button type="button" class="ik-icon-btn ik-lang-btn" id="lang-btn" aria-haspopup="listbox" aria-controls="lang-list" :aria-expanded="L.open ? 'true' : 'false'" aria-expanded="false" aria-label="${esc(T.chrome.langAria)}" @click="langToggle()" @keydown.down.prevent="langOpen()" @keydown.up.prevent="langOpen()">${icon('globe')}<span class="ik-lang-now">${T.lang.toUpperCase()}</span></button>
+      <ul class="ik-lang-list" id="lang-list" role="listbox" tabindex="-1" aria-label="${esc(T.chrome.lang)}" :aria-activedescendant="'lang-' + ['en', 'pt', 'es', 'ja'][L.active]" v-show="L.open" style="display:none" @keydown.down.prevent="L.active = (L.active + 1) % 4" @keydown.up.prevent="L.active = (L.active + 3) % 4" @keydown.home.prevent="L.active = 0" @keydown.end.prevent="L.active = 3" @keydown.enter.prevent="langGo(L.active)" @keydown.space.prevent="langGo(L.active)" @keydown.tab="langClose()">${opts}</ul>
+    </div>`;
+}
+
+/** The sticky counter bar with the airmail chevron edge. */
+export function topbar(p) {
+  const T = p.T;
+  const R = p.root || '';
+  const links = NAV.map(([key, href]) => `<a href="${key === 'demo' ? homeLink(p, href) : R + href}" class="ik-top-link"${key === p.nav ? ' aria-current="page"' : ''}>${esc(T.chrome.nav[key])}</a>`).join('');
+  return `<a href="#main" class="ik-skip">${esc(T.chrome.skip)}</a>
+<header class="ik-top" v-data="{ open: false }" @keydown.escape="open = false">
+  <div class="wrap ik-top-in">
+    <a href="${homeLink(p)}" class="ik-brand" aria-label="${esc(T.chrome.home)}"><img src="${R}assets/mascot-head.svg" width="36" height="36" alt=""><span class="ik-brand-name">install<b>kite</b></span></a>
+    <nav id="topnav" class="ik-topnav" :class="{ 'is-open': open }" aria-label="${esc(T.chrome.navAria)}" @click="open = false">${links}</nav>
+    <div class="ik-top-right">
+      <button type="button" class="ik-install-site" data-installkite-install hidden>${icon('download')}<span>${esc(T.chrome.install)}</span></button>
+      <button type="button" class="ik-search-btn" data-search-open v-hotkey="mod+k" aria-haspopup="dialog" aria-label="${esc(T.chrome.searchAria)}">${icon('search')}<span class="ik-search-label">${esc(T.chrome.search)}</span><kbd class="kbd kbd-sm">Ctrl K</kbd></button>
+      ${langSwitch(p)}
+      <a href="${GITHUB}" class="ik-icon-btn ik-hide-sm" aria-label="${esc(T.chrome.github)}">${icon('github')}</a>
+      <button type="button" class="ik-icon-btn ik-theme-btn" v-theme-toggle aria-label="${esc(T.chrome.theme)}" title="${esc(T.chrome.theme)}">${icon('sun', 'ic ti-light')}${icon('moon', 'ic ti-dark')}</button>
+      <button type="button" class="ik-icon-btn ik-nav-btn" aria-controls="topnav" :aria-expanded="open ? 'true' : 'false'" aria-expanded="false" @click="open = !open" aria-label="${esc(T.chrome.menu)}">${icon('menu')}</button>
     </div>
   </div>
 </header>`;
 }
 
-/** The Ctrl K search dialog, filled by site.js from search.json. */
-export function searchDialog() {
-  return `<dialog id="search" class="modal modal-top search-dlg" aria-label="Search the site">
+/** The Ctrl K search dialog, filled by site.js from search.json (or search-<lang>.json). */
+export function searchDialog(T) {
+  const c = T.chrome;
+  return `<dialog id="search" class="modal modal-top ik-search-dlg" aria-label="${esc(c.searchAria)}">
   <div class="command-palette" v-data="{ q: '', sel: 0 }" @keydown.down.prevent="sel = Math.min(sel + 1, hits(q, S.ready).length - 1)" @keydown.up.prevent="sel = Math.max(sel - 1, 0)" @keydown.enter.prevent="go(q, sel)">
-    <label class="command-palette-search">${icon('search')}<input id="search-input" class="command-palette-input" v-model="q" @input="sel = 0" placeholder="Search guides, commands and options" autocomplete="off" spellcheck="false" aria-label="Search" aria-controls="search-results"></label>
-    <div id="search-results" class="command-palette-list" role="listbox" aria-label="Results">
-      <p class="command-palette-heading" v-if="!q">Suggestions</p>
-      <a v-for="(r, i) in hits(q, S.ready)" :key="r.url" :href="link(r.url)" class="command-palette-item" role="option" :aria-selected="i === sel ? 'true' : 'false'" @mouseenter="sel = i"><span class="hit-kind" v-text="r.kind"></span><span class="hit-text"><span class="hit-title" v-text="r.title"></span><span class="hit-sub" v-text="r.sub"></span></span></a>
-      <p class="command-palette-empty" v-if="q && !hits(q, S.ready).length">Nothing matches. Skye looked behind every cloud.</p>
+    <label class="command-palette-search">${icon('search')}<input id="search-input" class="command-palette-input" v-model="q" @input="sel = 0" placeholder="${esc(c.searchPlaceholder)}" autocomplete="off" spellcheck="false" aria-label="${esc(c.search)}" aria-controls="search-results"></label>
+    <div id="search-results" class="command-palette-list" role="listbox" aria-label="${esc(c.searchResults)}">
+      <p class="command-palette-heading" v-if="!q">${esc(c.searchSuggest)}</p>
+      <a v-for="(r, i) in hits(q, S.ready)" :key="r.url" :href="link(r.url)" class="command-palette-item" role="option" :aria-selected="i === sel ? 'true' : 'false'" @mouseenter="sel = i"><span class="ik-hit-kind" v-text="kind(r.kind)"></span><span class="ik-hit-text"><span class="ik-hit-title" v-text="r.title"></span><span class="ik-hit-sub" v-text="r.sub"></span></span></a>
+      <p class="command-palette-empty" v-if="q && !hits(q, S.ready).length">${esc(c.searchEmpty)}</p>
     </div>
-    <div class="command-palette-footer"><span><kbd class="kbd kbd-xs">Enter</kbd> open</span><span><kbd class="kbd kbd-xs">Esc</kbd> close</span></div>
+    <div class="command-palette-footer"><span><kbd class="kbd kbd-xs">Enter</kbd> ${esc(c.searchOpen)}</span><span><kbd class="kbd kbd-xs">Esc</kbd> ${esc(c.searchClose)}</span></div>
   </div>
-  <form method="dialog" class="modal-backdrop"><button aria-label="Close search">Close</button></form>
+  <form method="dialog" class="modal-backdrop"><button aria-label="${esc(c.closeSearch)}">${esc(c.searchClose)}</button></form>
 </dialog>`;
 }
 
-/** Layered paper hills, themed by CSS (classes h1 to h3). */
-export function hills(cls = 'hills') {
-  const h2 = 'M0 92 C200 62 360 70 540 88 S880 64 1080 80 S1340 70 1440 82 V140 H0 Z';
-  const h3 = 'M0 112 C240 94 420 100 640 112 S1040 96 1240 108 S1400 104 1440 106 V140 H0 Z';
-  // Each layer casts a soft shadow on the one behind it: a darker copy, nudged up.
-  return `<svg class="${cls}" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="h1" d="M0 70 C160 30 300 40 460 62 S760 30 940 48 S1260 28 1440 50 V140 H0 Z"/><path class="hs" d="${h2}" transform="translate(0 -5)"/><path class="h2" d="${h2}"/><path class="hs" d="${h3}" transform="translate(0 -5)"/><path class="h3" d="${h3}"/></svg>`;
+/** The airmail chevron strip used as a section edge. */
+export const chevrons = (cls = '') => `<div class="ik-chevrons ${cls}" aria-hidden="true"></div>`;
+
+/** Skye carrying her letter in the margin of wide screens; site.js flies her. */
+function skyeLayer(R) {
+  return `<div class="ik-fly" aria-hidden="true"><svg class="ik-fly-path" width="100%" height="100%" focusable="false"><path d="M0 0"/></svg><img class="ik-fly-kite" src="${R}assets/mascot-head.svg" width="60" height="60" alt=""></div>`;
 }
 
-/** Skye on her string: a fixed layer that site.js flies as the page scrolls. */
-function skyeLayer() {
-  return `<div class="skye-fly" aria-hidden="true"><svg class="skye-string" width="100%" height="100%" focusable="false"><path d="M0 0"/></svg><img class="skye-kite" src="assets/mascot-head.svg" width="60" height="60" alt=""></div>`;
-}
-
-/** The footer: paper hills, then the workshop ground, the same on every page. */
-export function footer() {
-  const guides = GUIDES.map((g) => `<li><a href="${g.slug}.html">${g.short}</a></li>`).join('');
-  const more = MORE.map(([n, u, d]) => `<li><a href="${u}">${n}</a><small>${d}</small></li>`).join('');
-  return `<footer class="site-foot">
-  ${hills('hills foot-hills')}
-  <div class="foot-ground">
+/** The footer: the post office counter, the same on every page. */
+export function footer(p) {
+  const T = p.T;
+  const R = p.root || '';
+  const f = T.foot;
+  const en = T.lang !== 'en' ? ` <small class="ik-en-tag">${esc(T.chrome.englishOnly)}</small>` : '';
+  const guides = GUIDES.map((g) => `<li><a href="${R}${g.slug}.html"${T.lang !== 'en' ? ' hreflang="en"' : ''}>${esc(T.lang === 'en' ? g.short : T.guides.items[g.slug].title)}</a></li>`).join('');
+  const more = MORE.map(([n, u]) => `<li><a href="${u}">${n}</a><small>${esc(f.moreDesc[n])}</small></li>`).join('');
+  const built = esc(f.built)
+    .replace('$monsoon', '<a href="https://github.com/kwy404/monsoon">Monsoon</a>')
+    .replace('$voodoo', '<a href="https://github.com/kwy404/Voodoo.js">Voodoo.js</a>')
+    .replace('$glyphfox', '<a href="https://github.com/kwy404/glyphfox">glyphfox</a>');
+  return `<footer class="ik-foot">
+  ${chevrons()}
   <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-about">
-        <a href="./" class="brand"><img src="assets/mascot-head.svg" width="40" height="40" alt="" loading="lazy"><span class="brand-name">install<b>kite</b></span></a>
-        <p>One command turns your website into an app people can install and open offline. Free and open source.</p>
-        <p class="foot-links"><a href="${GITHUB}">${icon('github')}GitHub</a><a href="${NPM}">${icon('npm')}npm</a><a href="${GITHUB}/blob/main/CHANGELOG.md">${icon('book')}Changelog</a></p>
+    <div class="ik-foot-grid">
+      <div class="ik-foot-about">
+        <a href="${homeLink(p)}" class="ik-brand"><img src="${R}assets/mascot-head.svg" width="44" height="44" alt="" loading="lazy"><span class="ik-brand-name">install<b>kite</b></span></a>
+        <p>${esc(f.about)}</p>
+        <p class="ik-foot-links"><a href="${GITHUB}">${icon('github')}GitHub</a><a href="${NPM}">${icon('npm')}npm</a><a href="${GITHUB}/blob/main/CHANGELOG.md">${icon('book')}${esc(f.changelog)}</a></p>
       </div>
-      <nav aria-labelledby="f-tool"><h2 id="f-tool" class="foot-title">installkite</h2><ul>
-        <li><a href="./#demo">Before and after</a></li><li><a href="app/">Site checker</a></li><li><a href="./#what">What it writes</a></li><li><a href="generator.html">Manifest and icon generator</a></li><li><a href="docs.html">CLI and API docs</a></li><li><a href="docs.html#recipes">Framework recipes</a></li><li><a href="docs.html#doctor">installkite doctor</a></li><li><a href="./#faq">FAQ</a></li>
+      <nav aria-labelledby="f-tool"><h2 id="f-tool" class="ik-foot-title">${esc(f.tool)}</h2><ul>
+        <li><a href="${homeLink(p, '#demo')}">${esc(f.links.demo)}</a></li><li><a href="${R}app/">${esc(f.links.app)}</a>${en}</li><li><a href="${homeLink(p, '#what')}">${esc(f.links.what)}</a></li><li><a href="${R}generator.html">${esc(f.links.generator)}</a>${en}</li><li><a href="${R}docs.html">${esc(f.links.docs)}</a>${en}</li><li><a href="${R}docs.html#recipes">${esc(f.links.recipes)}</a>${en}</li><li><a href="${R}docs.html#doctor">${esc(f.links.doctor)}</a></li><li><a href="${homeLink(p, '#faq')}">${esc(f.links.faq)}</a></li>
       </ul></nav>
-      <nav aria-labelledby="f-guides"><h2 id="f-guides" class="foot-title">Guides</h2><ul>${guides}</ul></nav>
-      <nav aria-labelledby="f-more"><h2 id="f-more" class="foot-title">More from kwy404</h2><ul class="foot-more">${more}</ul></nav>
+      <nav aria-labelledby="f-guides"><h2 id="f-guides" class="ik-foot-title">${esc(f.guides)}${en}</h2><ul>${guides}</ul></nav>
+      <nav aria-labelledby="f-more"><h2 id="f-more" class="ik-foot-title">${esc(f.more)}</h2><ul class="ik-foot-more">${more}</ul></nav>
     </div>
-    <div class="foot-bottom">
-      <p class="foot-made">Made by <a href="${AUTHOR_GH}" rel="me noopener">Alexandre Kohler</a><a href="${AUTHOR_GH}" class="foot-ic" rel="me noopener" aria-label="Alexandre Kohler on GitHub">${icon('github')}</a><a href="${AUTHOR_IN}" class="foot-ic" rel="me noopener" aria-label="Alexandre Kohler on LinkedIn">${icon('linkedin')}</a></p>
-      <p>Built with <a href="https://kwy404.github.io/monsoon/">Monsoon</a>. Interactive parts built with <a href="https://kwy404.github.io/Voodoo.js/">Voodoo.js</a>. This site installs itself with installkite. MIT licensed.</p>
+    <div class="ik-foot-bottom">
+      <p class="ik-foot-made">${esc(f.madeBy)} <a href="${AUTHOR_GH}" rel="me noopener">Alexandre Kohler</a><a href="${AUTHOR_GH}" class="ik-foot-ic" rel="me noopener" aria-label="${esc(f.ghAria)}">${icon('github')}</a><a href="${AUTHOR_IN}" class="ik-foot-ic" rel="me noopener" aria-label="${esc(f.inAria)}">${icon('linkedin')}</a></p>
+      <p>${built}</p>
     </div>
-  </div>
   </div>
 </footer>`;
 }
 
 /** Wraps a page body with the shared chrome. */
 export function page(p, body) {
-  return `${head(p)}
-<body class="antialiased page-${p.kind}">
+  const T = p.T || strings('en');
+  const q = { ...p, T };
+  return `${head(q)}
+<body class="antialiased page-${p.kind} lang-${T.lang}">
 ${sprite()}
-${topbar(p.nav)}
-${skyeLayer()}
+${clientStrings(T)}
+${topbar(q)}
+${skyeLayer(q.root || '')}
 <main id="main">
 ${body}
 </main>
-${footer()}
-${searchDialog()}
+${footer(q)}
+${searchDialog(T)}
 </body>
 </html>
 `;

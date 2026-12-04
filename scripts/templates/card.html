@@ -3,57 +3,52 @@
 <head>
 <meta charset="utf-8">
 <title>installkite card</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Kalam:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500..800;1,6..96,500..700&family=Courier+Prime:wght@400;700&family=Schibsted+Grotesk:wght@400..800&display=swap">
 <style>
-  /* The social card, in the paper kite workshop style of the docs site. */
+  /* The social card: an airmail envelope, in the post office style of the docs site. */
   * { box-sizing: border-box; margin: 0; }
   html, body { width: 100vw; height: 100vh; overflow: hidden; }
   body {
-    font-family: "Segoe UI", Inter, Arial, sans-serif;
-    color: #2b2420;
-    background: linear-gradient(180deg, #fbd2bd 0%, #fde5cf 55%, #f7efe2 100%);
+    font-family: "Schibsted Grotesk", "Segoe UI", Arial, sans-serif;
+    color: #18213a;
+    background: repeating-linear-gradient(0deg, transparent 0 2.2vw, rgb(24 33 58 / .04) 2.2vw 2.3vw), #edf1f6;
+    border: 2vw solid transparent;
+    border-image: repeating-linear-gradient(-45deg, #c62a3f 0 2vw, #edf1f6 2vw 3vw, #2350a8 3vw 5vw, #edf1f6 5vw 6vw) 30;
     display: grid;
-    grid-template-columns: 31vw 1fr;
+    grid-template-columns: 30vw 1fr;
     align-items: center;
-    padding: 0 5vw 6vw 4vw;
+    gap: 2vw;
+    padding: 0 4vw 3vw 3vw;
     position: relative;
   }
-  .garland { position: absolute; left: 0; top: 0; width: 100vw; height: 7vw; }
-  .sun { position: absolute; right: 5vw; top: 5vw; width: 8vw; height: 8vw; border-radius: 50%; background: #ffb36b; box-shadow: 0 0 0 1.4vw rgb(255 179 107 / .3), 0 0 0 3vw rgb(255 179 107 / .14); }
-  .hills { position: absolute; left: 0; bottom: 0; width: 100vw; height: 11vw; }
-  .kite { width: 30vw; height: 30vw; position: relative; z-index: 1; filter: drop-shadow(0 1.2vw 1.2vw rgb(107 68 38 / .25)); }
+  .route { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .kite { width: 29vw; height: 29vw; position: relative; z-index: 1; filter: drop-shadow(0 1.2vw 1.2vw rgb(24 33 58 / .25)); }
   main { position: relative; z-index: 1; }
-  h1 { font: 800 8.4vw/1 "Bricolage Grotesque", "Segoe UI", sans-serif; letter-spacing: -.35vw; }
-  h1 span { color: #b8461f; }
-  p { font-size: 2.5vw; color: #6b5a4e; margin-top: 1.4vw; font-weight: 500; line-height: 1.3; max-width: 52vw; }
-  .ticket { display: inline-flex; align-items: center; gap: 1.2vw; margin-top: 2.6vw; padding: 1.3vw 2.4vw; border-radius: 1vw; background: #fffaf1; font: 2.2vw "Cascadia Code", Consolas, monospace; box-shadow: 0 .2vw .2vw rgb(107 68 38 / .12), 0 1.4vw 2.6vw -1.4vw rgb(107 68 38 / .5); }
-  .ticket b { color: #b8461f; }
-  .tags { display: flex; flex-wrap: wrap; gap: 1vw 1.2vw; margin-top: 2.2vw; max-width: 58vw; }
-  .tags span { position: relative; padding: .55vw 1.3vw .55vw 2.3vw; font-size: 1.55vw; font-weight: 700; clip-path: polygon(1.1vw 0, 100% 0, 100% 100%, 1.1vw 100%, 0 50%); }
-  .tags span::before { content: ""; position: absolute; left: 1.1vw; top: 50%; width: .55vw; height: .55vw; margin-top: -.27vw; border-radius: 50%; background: #fffaf1; }
-  .url { position: absolute; right: 4vw; bottom: 2.6vw; z-index: 1; font: 700 1.9vw Kalam, "Segoe Print", cursive; color: #2b2420; }
+  .eyebrow { font: 700 1.6vw "Courier Prime", Consolas, monospace; letter-spacing: .3vw; text-transform: uppercase; color: #a81f33; }
+  h1 { margin-top: .6vw; font: 700 8.6vw/1 "Bodoni Moda", Georgia, serif; letter-spacing: -.1vw; }
+  h1 span { color: #c62a3f; font-style: italic; }
+  p { font-size: 2.5vw; color: #4a5675; margin-top: 1.4vw; font-weight: 500; line-height: 1.3; max-width: 54vw; }
+  .label { display: inline-flex; align-items: stretch; margin-top: 2.4vw; border: .25vw solid #18213a; border-radius: .4vw; background: #fbfcfe; font: 700 2.3vw "Courier Prime", Consolas, monospace; box-shadow: .6vw .6vw 0 rgb(24 33 58 / .2); }
+  .label b { display: grid; place-items: center; padding: 0 1.4vw; background: #c62a3f; color: #fff; }
+  .label span { padding: 1.1vw 2vw; }
+  .stamps { position: absolute; right: 3vw; top: 2.6vw; display: flex; gap: .8vw; }
+  .stamps i { width: 5vw; height: 6vw; padding: .5vw; background: #fbfcfe; filter: drop-shadow(0 .2vw .2vw rgb(24 33 58 / .25)); -webkit-mask: radial-gradient(circle, #0000 .3vw, #000 .36vw) -.45vw -.45vw / .9vw .9vw, linear-gradient(#000 0 0) content-box; }
+  .stamps i::before { content: ""; display: block; height: 100%; border: .2vw solid var(--c); background: color-mix(in srgb, var(--c) 18%, #fff); }
+  .stamps i:nth-child(2) { rotate: 4deg; }
+  .postmark { position: absolute; right: 14vw; top: 4vw; width: 9vw; height: 9vw; border: .25vw solid rgb(24 33 58 / .55); border-radius: 50%; display: grid; place-content: center; text-align: center; font: 700 1vw/1.3 "Courier Prime", monospace; letter-spacing: .1vw; color: rgb(24 33 58 / .65); rotate: -12deg; }
+  .url { position: absolute; right: 3vw; bottom: 1.6vw; z-index: 1; font: 700 1.8vw "Courier Prime", monospace; color: #2350a8; }
 </style>
 </head>
 <body>
-  <svg class="garland" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M-10 4 Q600 70 1210 4" fill="none" stroke="#6b5a4e" stroke-opacity=".6" stroke-width="1.5"/>
-    <g fill="#ec6a42"><path d="M90 16 h20 l-10 18z"/><path d="M490 34 h20 l-10 18z"/><path d="M890 26 h20 l-10 18z"/></g>
-    <g fill="#2f78d8"><path d="M190 22 h20 l-10 18z"/><path d="M590 36 h20 l-10 18z"/><path d="M990 21 h20 l-10 18z"/></g>
-    <g fill="#efbb45"><path d="M290 28 h20 l-10 18z"/><path d="M690 34 h20 l-10 18z"/><path d="M1090 14 h20 l-10 18z"/></g>
-    <g fill="#8db897"><path d="M390 32 h20 l-10 18z"/><path d="M790 31 h20 l-10 18z"/></g>
-  </svg>
-  <span class="sun"></span>
-  <svg class="hills" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="#c5dcc0" d="M0 70 C160 30 300 40 460 62 S760 30 940 48 S1260 28 1440 50 V140 H0 Z"/>
-    <path fill="rgb(60 80 50 / .16)" transform="translate(0 -5)" d="M0 92 C200 62 360 70 540 88 S880 64 1080 80 S1340 70 1440 82 V140 H0 Z"/>
-    <path fill="#a6c9a8" d="M0 92 C200 62 360 70 540 88 S880 64 1080 80 S1340 70 1440 82 V140 H0 Z"/>
-  </svg>
+  <svg class="route" viewBox="0 0 1200 630" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 560 C220 420 420 160 760 140 S1100 220 1240 60" fill="none" stroke="#2350a8" stroke-opacity=".3" stroke-width="3" stroke-dasharray="4 12" stroke-linecap="round"/></svg>
+  <div class="stamps" aria-hidden="true"><i style="--c:#c62a3f"></i><i style="--c:#2350a8"></i><i style="--c:#2c7a56"></i></div>
+  <div class="postmark" aria-hidden="true">PAR AVION<br>HOME SCREEN</div>
   <img class="kite" src="../../assets/mascot.svg" alt="">
   <main>
+    <p class="eyebrow">Airmail for websites</p>
     <h1>install<span>kite</span></h1>
-    <p>Fold any website into an installable, offline capable app with one line.</p>
-    <div class="ticket"><b>$</b>npx installkite init</div>
-    <div class="tags"><span style="background:#efbb45">web app manifest</span><span style="background:#a9cff7">every icon size</span><span style="background:#f8c9b8">service worker</span><span style="background:#d3e8d6">offline page</span><span style="background:#f6d0d4">install button</span></div>
+    <p>Make any website installable and offline with one command and a 4 kB runtime.</p>
+    <div class="label"><b>$</b><span>npx installkite init</span></div>
   </main>
   <div class="url">kwy404.github.io/installkite</div>
 </body>

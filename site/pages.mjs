@@ -1,10 +1,20 @@
-// Guide pages, the guides index and the 404 page, in the workshop language:
-// booklets on a shelf, a pattern sheet table of contents and folded notes.
+// Guide pages, the guides index and the 404 page, in the post office
+// language: letters in pigeonholes, a routing slip table of contents and
+// postcards for the questions.
 import { GUIDES, SITE, esc } from './layout.mjs';
-import { artTile, icon, scene } from './ui.mjs';
+import { label } from './home.mjs';
+import { icon, scene, stamp } from './ui.mjs';
 
-export const UPDATED = '2026-10-15';
-const UPDATED_LABEL = 'October 15, 2026';
+const TONES = ['red', 'blue', 'green', 'gold'];
+const eyebrow = (text) => `<p class="ik-eyebrow"><span class="ik-eyebrow-ring" aria-hidden="true"></span><span>${text}</span><span class="ik-eyebrow-wave" aria-hidden="true"></span></p>`;
+/** A guide as an airmail letter. */
+function letter(g, m) {
+  const i = GUIDES.indexOf(g);
+  return `<a href="${g.slug}.html" class="ik-letter">${stamp(g.icon, { tone: TONES[i % 4], cls: 'ik-letter-stamp' })}<span class="ik-letter-body"><b>${esc(m.h1)}</b><small>${esc(m.description)}</small><em>${esc(m.readTime)}</em></span></a>`;
+}
+
+export const UPDATED = '2026-12-04';
+const UPDATED_LABEL = 'December 4, 2026';
 
 export const TOPICS = { install: 'Install', offline: 'Offline', basics: 'Icons' };
 
@@ -14,20 +24,19 @@ function crumbs(items) {
 }
 
 /** Renders one guide from its source: meta and body html. */
-export function guideBody(guide, all) {
+export function guideBody(guide, all, T) {
   const { meta } = guide;
   const g = GUIDES.find((x) => x.slug === meta.slug);
   const sections = [...guide.body.matchAll(/<section id="([^"]+)"><h2>([\s\S]*?)<\/h2>/g)].map((m) => [m[1], m[2]]);
   const body = guide.body.replace(/<section id="([^"]+)"><h2>([\s\S]*?)<\/h2>/g, (_, id, h) => `<section id="${id}" class="chapter"><h2><a href="#${id}" class="anchor" aria-hidden="true" tabindex="-1">#</a>${h}</h2>`);
   const toc = [...sections, ['faq', 'Questions'], ['related', 'Keep reading']].map(([id, h]) => `<li><a href="#${id}">${h.replace(/<[^>]+>/g, '')}</a></li>`).join('');
   const faq = meta.faq
-    .map((f, i) => `<details class="collapse note-fold" name="gfaq"${i === 0 ? ' open' : ''}><summary class="collapse-title">${f.q}</summary><div class="collapse-content"><p>${f.a}</p></div></details>`)
+    .map((f, i) => `<details class="ik-postcard" name="gfaq"${i === 0 ? ' open' : ''}><summary><span>${f.q}</span>${icon('down', 'ic ik-postcard-chev')}</summary><div class="ik-postcard-body"><p>${f.a}</p></div></details>`)
     .join('');
   const related = meta.related
     .map((slug) => {
       const r = all.find((x) => x.meta.slug === slug);
-      const rg = GUIDES.find((x) => x.slug === slug);
-      return `<a href="${slug}.html" class="booklet">${artTile(rg.icon, 'art-ic booklet-ic')}<span><b>${esc(r.meta.h1)}</b><small>${esc(r.meta.description)}</small><em class="hand">${esc(r.meta.readTime)}</em></span></a>`;
+      return letter(GUIDES.find((x) => x.slug === slug), r.meta);
     })
     .join('');
   const n = GUIDES.findIndex((x) => x.slug === meta.slug) + 1;
@@ -37,26 +46,26 @@ export function guideBody(guide, all) {
     ${crumbs([['installkite', './'], ['Guides', 'guides.html'], [meta.crumb, '']])}
     <header class="guide-head">
       <div>
-        <p class="tag-kicker"><span class="tag-hole"></span>${TOPICS[g.topic]} guide, booklet ${n} of ${GUIDES.length}</p>
+        ${eyebrow(`${TOPICS[g.topic]} guide, letter ${n} of ${GUIDES.length}`)}
         <h1>${esc(meta.h1)}</h1>
         <p class="lead">${meta.lead}</p>
         <p class="byline"><span>By <a href="https://github.com/kwy404" rel="author">Alexandre Kohler</a></span><span>Updated <time datetime="${UPDATED}">${UPDATED_LABEL}</time></span><span>${meta.readTime}</span></p>
       </div>
-      ${scene(g.art, { cls: 'scene guide-art', eager: true })}
+      ${scene(g.art, { cls: 'ik-scene guide-art', eager: true })}
     </header>
   </div>
 </div>
 <div class="wrap read">
-  <aside class="read-toc pattern-side" aria-labelledby="toc-title"><p class="side-title" id="toc-title">${artTile(g.icon, 'art-ic side-ic')}In this booklet</p><ol>${toc}</ol></aside>
+  <aside class="read-toc ik-slip" aria-labelledby="toc-title"><p class="side-title" id="toc-title">${stamp(g.icon, { tone: TONES[n - 1], cls: 'side-ic' })}In this letter</p><ol>${toc}</ol></aside>
   <article class="read-main prose-ik">
 ${body}
-    <section id="faq" class="chapter"><h2><a href="#faq" class="anchor" aria-hidden="true" tabindex="-1">#</a>Questions</h2><div class="accordion notes collapse-plus">${faq}</div></section>
-    <aside class="note guide-cta" aria-label="Get started">
+    <section id="faq" class="chapter"><h2><a href="#faq" class="anchor" aria-hidden="true" tabindex="-1">#</a>Questions</h2><div class="ik-postcards">${faq}</div></section>
+    <aside class="guide-cta" aria-label="Get started" v-data>
       <img src="assets/mascot.svg" width="104" height="104" alt="" loading="lazy">
       <div><h2>Let Skye do the setup</h2><p>Manifest, every icon size, service worker, offline page and head tags, in one command. Free and open source.</p>
-      <div class="ticket"><span class="ticket-dollar" aria-hidden="true">$</span><code id="cta-cmd">npx installkite init</code><button type="button" class="ticket-copy" v-copy-from="#cta-cmd" aria-label="Copy the command">${icon('copy')}<span>Copy</span></button></div></div>
+      ${label(T, 'cta-cmd')}</div>
     </aside>
-    <section id="related" class="chapter"><h2><a href="#related" class="anchor" aria-hidden="true" tabindex="-1">#</a>Keep reading</h2><div class="booklets two-col">${related}</div></section>
+    <section id="related" class="chapter"><h2><a href="#related" class="anchor" aria-hidden="true" tabindex="-1">#</a>Keep reading</h2><div class="ik-letters">${related}</div></section>
   </article>
 </div>`;
 }
@@ -101,25 +110,24 @@ export function guideJsonLd(meta) {
 /** The guides index: a home screen of guides, grouped by topic. */
 export function indexBody(guides) {
   const groups = Object.entries(TOPICS)
-    .map(([key, label]) => {
+    .map(([key, name]) => {
       const items = GUIDES.filter((g) => g.topic === key)
         .map((g) => {
-          const m = guides.find((x) => x.meta.slug === g.slug).meta;
-          return `<a href="${g.slug}.html" class="booklet">${artTile(g.icon, 'art-ic booklet-ic')}<span><b>${esc(m.h1)}</b><small>${esc(m.description)}</small><em class="hand">${esc(m.readTime)}</em></span></a>`;
+          return letter(g, guides.find((x) => x.meta.slug === g.slug).meta);
         })
         .join('');
-      return items ? `<section class="shelf-row" aria-labelledby="t-${key}"><h2 id="t-${key}"><span class="shelf-label">${label}</span></h2><div class="booklets">${items}</div></section>` : '';
+      return items ? `<section class="ik-rack-row" aria-labelledby="t-${key}"><h2 id="t-${key}"><span class="ik-rack-label">${name}</span></h2><div class="ik-letters">${items}</div></section>` : '';
     })
     .join('');
   return `<div class="page-head">
   <div class="wrap page-head-in">
     <div>
       ${crumbs([['installkite', './'], ['Guides', '']])}
-      <p class="tag-kicker"><span class="tag-hole"></span>The workshop shelf</p>
+      ${eyebrow('The pigeonholes')}
       <h1>Guides to installable, offline websites</h1>
       <p class="lead">Short reads on how installing works: the checklist browsers use, iPhone and iPad, offline pages and icons. Each one shows the code and what installkite does for you.</p>
     </div>
-    ${scene('shelf', { cls: 'scene head-art', eager: true })}
+    ${scene('pigeonholes', { cls: 'ik-scene head-art', eager: true })}
   </div>
 </div>
 <div class="wrap guides-page">${groups}</div>`;
@@ -149,12 +157,12 @@ export function indexJsonLd(guides) {
 export function notFoundBody() {
   return `<section class="nf">
   <div class="wrap nf-in">
-    ${scene('lost-kite', { cls: 'scene nf-art', eager: true, alt: 'Skye the kite, tangled in a paper tree after drifting off course' })}
+    ${scene('lost', { cls: 'ik-scene nf-art', eager: true })}
     <div>
-      <p class="tag-kicker"><span class="tag-hole"></span>Error 404</p>
-      <h1>Skye drifted off course</h1>
-      <p class="lead">This page is not on the pattern. The wind may have moved it, or the link has a typo.</p>
-      <div class="hero-cta"><a href="./" class="btn btn-primary">${icon('arrow')}Back home</a><a href="guides.html" class="btn btn-outline">${icon('book')}Browse the guides</a><button type="button" class="btn btn-ghost" data-search-open>${icon('search')}Search</button></div>
+      ${eyebrow('Error 404, return to sender')}
+      <h1>This letter lost its address</h1>
+      <p class="lead">There is no page at this address. It may have moved, or the link has a typo. Skye will fly you back.</p>
+      <div class="ik-cta"><a href="./" class="ik-btn ik-btn-red">${icon('back')}Back home</a><a href="guides.html" class="ik-btn ik-btn-line">${icon('book')}Browse the guides</a><button type="button" class="ik-btn ik-btn-ghostline" data-search-open>${icon('search')}Search</button></div>
     </div>
   </div>
 </section>`;

@@ -1,6 +1,6 @@
-// The docs page: the flight manual, laid out like a pattern envelope. CLI,
+// The docs page: the postal manual, laid out like a routing slip. CLI,
 // config, runtime, service worker, doctor rules, Node API and recipes.
-import { SITE } from './layout.mjs';
+import { SITE, VERSION } from './layout.mjs';
 import { icon, scene } from './ui.mjs';
 
 const table = (head, rows) =>
@@ -36,21 +36,21 @@ export function docsBody(ctx) {
   <div class="wrap page-head-in">
     <div>
       <nav class="crumbs" aria-label="Breadcrumb"><ol class="breadcrumbs"><li><a href="./">installkite</a></li><li><span aria-current="page">Docs</span></li></ol></nav>
-      <p class="tag-kicker"><span class="tag-hole"></span>Pattern no. 2, the flight manual</p>
+      <p class="ik-eyebrow"><span class="ik-eyebrow-ring" aria-hidden="true"></span><span>The postal manual</span><span class="ik-eyebrow-wave" aria-hidden="true"></span></p>
       <h1>installkite docs</h1>
       <p class="lead">Every command and flag, the config file, the runtime script, the service worker, the doctor rules, the Node API and recipes for each framework and host.</p>
     </div>
-    ${scene('pattern-envelope', { cls: 'scene head-art', eager: true })}
+    ${scene('counter', { cls: 'ik-scene head-art', eager: true })}
   </div>
 </div>
 <div class="wrap docs">
-  <aside class="docs-side pattern-side" aria-label="On this page"><p class="side-title">${icon('scissors')}Contents of this envelope</p><ol>${side}</ol></aside>
+  <aside class="docs-side ik-slip" aria-label="On this page"><p class="side-title">${icon('mail-open')}Contents of this envelope</p><ol>${side}</ol></aside>
   <article class="docs-main prose-ik">
 <section id="install"><h2><a href="#install" class="anchor" aria-hidden="true" tabindex="-1">#</a>Install</h2>
 <p>Nothing to install for a one off run: <code>npx</code> downloads the CLI. For CI and repeat builds add it as a dev dependency. Node 18 or newer.</p>
 ${f('npx installkite init\n\n# or keep it in the project for CI builds\nnpm install --save-dev installkite', { kind: 'terminal', lang: 'bash' })}
 <p>The runtime script also ships on the CDN, pinned to a version:</p>
-${f('<script src="https://cdn.jsdelivr.net/npm/installkite@0.2.0/dist/installkite.min.js" data-sw="/sw.js" data-install="auto" defer></script>', { lang: 'html', title: 'index.html' })}
+${f('<script src="https://cdn.jsdelivr.net/npm/installkite@' + VERSION + '/dist/installkite.min.js" data-sw="/sw.js" data-install="auto" defer></script>', { lang: 'html', title: 'index.html' })}
 </section>
 
 <section id="quick-start"><h2><a href="#quick-start" class="anchor" aria-hidden="true" tabindex="-1">#</a>Quick start</h2>
@@ -61,7 +61,7 @@ ${f('<script src="https://cdn.jsdelivr.net/npm/installkite@0.2.0/dist/installkit
 <li><b>After each site build</b> run <code>npx installkite build</code> (frameworks get it added to the build script) so the service worker precaches the new files.</li>
 </ol>
 ${f('npx installkite init --dry-run   # preview every change as a diff\nnpx installkite init --yes       # write it\nnpx installkite doctor           # audit', { kind: 'terminal', lang: 'bash' })}
-<aside class="note"><p class="note-title">${icon('fold')}Workshop note</p><p>Commit before the first run, or start with <code>--dry-run</code>. init only adds files and one marked block per page, and <code>installkite remove</code> takes the block out again.</p></aside>
+<aside class="note"><p class="note-title">${icon('mail')}Counter note</p><p>Commit before the first run, or start with <code>--dry-run</code>. init only adds files and one marked block per page, and <code>installkite remove</code> takes the block out again.</p></aside>
 </section>
 
 <section id="init"><h2><a href="#init" class="anchor" aria-hidden="true" tabindex="-1">#</a>installkite init</h2>
@@ -218,7 +218,7 @@ ${f(ctx.swSample, { lang: 'js', title: 'sw.js (first lines)' })}
 
 <section id="base-paths"><h2><a href="#base-paths" class="anchor" aria-hidden="true" tabindex="-1">#</a>Base paths and scope</h2>
 <p>The manifest uses relative URLs (<code>"start_url": "./"</code>, <code>"scope": "./"</code>), so it works wherever it is served. The head tags need a base: <code>/</code> for a domain root, <code>/repo/</code> for a GitHub Pages project site. init detects it from <code>package.json</code> homepage, a Vite or Astro <code>base</code>, a Next.js <code>basePath</code>, or a GitHub remote with Pages evidence (a Pages workflow, a <code>docs/</code> site or the gh-pages package); a <code>CNAME</code> file means a custom domain at <code>/</code>. With <code>--relative</code> every page gets its own prefix such as <code>../</code>.</p>
-<aside class="note"><p class="note-title">${icon('fold')}Workshop note</p><p>The worker controls the folder it is served from and everything below it. Keep <code>sw.js</code> at the site root (installkite writes it there) so its scope covers start_url; doctor fails when it does not.</p></aside>
+<aside class="note"><p class="note-title">${icon('mail')}Counter note</p><p>The worker controls the folder it is served from and everything below it. Keep <code>sw.js</code> at the site root (installkite writes it there) so its scope covers start_url; doctor fails when it does not.</p></aside>
 </section>
 
 <section id="recipes"><h2><a href="#recipes" class="anchor" aria-hidden="true" tabindex="-1">#</a>Recipes</h2>
