@@ -101,7 +101,7 @@ export function topbar(current = '') {
       <button type="button" class="install-site" data-installkite-install hidden>${icon('download')}<span>Install this site</span></button>
       <button type="button" class="search-btn" data-search-open v-hotkey="mod+k" aria-haspopup="dialog" aria-label="Search the site">${icon('search')}<span class="search-label">Search</span><kbd class="kbd kbd-sm">Ctrl K</kbd></button>
       <a href="${GITHUB}" class="icon-btn" aria-label="installkite on GitHub">${icon('github')}</a>
-      <button type="button" class="icon-btn theme-btn" v-theme-toggle.cycle aria-label="Switch theme" title="Theme: system, light or dark">${icon('system', 'ic ti-system')}${icon('sun', 'ic ti-light')}${icon('moon', 'ic ti-dark')}</button>
+      <button type="button" class="icon-btn theme-btn" v-theme-toggle aria-label="Switch theme" title="light or dark theme">${icon('system', 'ic ti-system')}${icon('sun', 'ic ti-light')}${icon('moon', 'ic ti-dark')}</button>
       <button type="button" class="icon-btn nav-btn" aria-controls="topnav" :aria-expanded="open ? 'true' : 'false'" aria-expanded="false" @click="open = !open" aria-label="Menu">${icon('menu')}</button>
     </div>
   </div>

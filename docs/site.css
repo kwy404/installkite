@@ -183,7 +183,7 @@ code, kbd, pre { font-family: var(--font-mono); }
 .install-site[hidden] { display: none; }
 .install-site .ic { width: 1.05rem; height: 1.05rem; }
 .theme-btn .ic { display: none; }
-.theme-btn[data-voodoo-theme-mode="system"] .ti-system, .theme-btn[data-voodoo-theme-mode="light"] .ti-light, .theme-btn[data-voodoo-theme-mode="dark"] .ti-dark, .theme-btn:not([data-voodoo-theme-mode]) .ti-system { display: block; }
+.theme-btn[data-voodoo-theme="light"] .ti-light, .theme-btn[data-voodoo-theme="dark"] .ti-dark, .theme-btn:not([data-voodoo-theme]) .ti-light { display: block; }
 .nav-btn { display: none; }
 @media (max-width: 960px) {
   .topnav { position: absolute; top: var(--top); left: 0; right: 0; flex-direction: column; margin: 0; padding: .5rem 1rem 1.2rem; background: var(--paper); box-shadow: 0 20px 30px -20px rgb(0 0 0 / .3); display: none; }

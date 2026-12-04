@@ -41,6 +41,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#fffaf1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1d1a2b" media="(prefers-color-scheme: dark)">
+<script>(function(){var r=document.documentElement,m=document.querySelectorAll('meta[name="theme-color"]'),c=[],d,l,i;for(i=0;i<m.length;i++){c.push(m[i].content);var q=m[i].media||"";if(/dark/.test(q))d=m[i].content;else if(/light/.test(q))l=m[i].content}function s(){var t=r.getAttribute("data-theme");for(var j=0;j<m.length;j++)m[j].content=t==="dark"&&d?d:t==="light"&&l?l:c[j]}s();new MutationObserver(s).observe(r,{attributes:true,attributeFilter:["data-theme"]})})();</script>
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -76,7 +77,7 @@
     </nav>
     <div class="bar-right" v-cloak>
       <button type="button" class="season-chip" v-show="C.seasonId" @click="toggleSeason()" :aria-pressed="C.season ? 'true' : 'false'" :title="C.season ? 'Turn the seasonal theme off' : 'Turn the seasonal theme on'"><span class="season-dot" aria-hidden="true"></span><span v-text="C.seasonLabel"></span><span class="season-state" v-text="C.season ? 'on' : 'off'"></span></button>
-      <button type="button" class="icon-btn theme-btn" v-theme-toggle.cycle aria-label="Switch theme" title="Theme: system, light or dark"><svg class="ic ti-system" aria-hidden="true"><use href="#i-system"/></svg><svg class="ic ti-light" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic ti-dark" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <button type="button" class="icon-btn theme-btn" v-theme-toggle aria-label="Switch theme" title="light or dark theme"><svg class="ic ti-system" aria-hidden="true"><use href="#i-system"/></svg><svg class="ic ti-light" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic ti-dark" aria-hidden="true"><use href="#i-moon"/></svg></button>
     </div>
   </div>
 </header>
