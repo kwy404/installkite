@@ -1,12 +1,13 @@
-// Writes every SVG in assets/ from scripts/art.mjs: the mascot, the favicon,
-// the README banner, the folded paper icon set and the workshop scenes, each
-// in a light (dawn) and a dark (dusk) variant, and the seasonal art from
-// scripts/season-art.mjs in assets/seasons/<id>/.
+// Writes every SVG in assets/: the mascot and the favicon from
+// scripts/art.mjs, the airmail post office scenes from scripts/post-art.mjs
+// (light and dark) and Skye's seasonal costumes from scripts/season-art.mjs
+// in assets/seasons/<id>/.
 // Usage: node scripts/build-art.mjs
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ICON_NAMES, SCENE_NAMES, banner, favicon, icon, mascot, mascotHead, scene } from './art.mjs';
+import { favicon, mascot, mascotHead } from './art.mjs';
+import { SCENE_NAMES, scene } from './post-art.mjs';
 import { SEASON_ICONS, SEASON_IDS, seasonAccent, seasonHead, seasonIcon, seasonMascot } from './season-art.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -16,19 +17,12 @@ const out = (path, content) => {
   writeFileSync(abs, content);
 };
 
-rmSync(join(root, 'assets', 'icons'), { recursive: true, force: true });
 rmSync(join(root, 'assets', 'art'), { recursive: true, force: true });
 rmSync(join(root, 'assets', 'seasons'), { recursive: true, force: true });
 out('assets/mascot.svg', mascot());
 out('assets/mascot-dark.svg', mascot({ rim: true }));
 out('assets/mascot-head.svg', mascotHead());
 out('assets/favicon.svg', favicon());
-out('assets/banner.svg', banner());
-out('assets/banner-dark.svg', banner({ dark: true }));
-for (const name of ICON_NAMES) {
-  out(`assets/icons/light/${name}.svg`, icon(name));
-  out(`assets/icons/dark/${name}.svg`, icon(name, { dark: true }));
-}
 for (const name of SCENE_NAMES) {
   out(`assets/art/light/${name}.svg`, scene(name));
   out(`assets/art/dark/${name}.svg`, scene(name, { dark: true }));
@@ -48,4 +42,4 @@ for (const id of SEASON_IDS) {
     seasonal += 2;
   }
 }
-console.log(`wrote ${6 + ICON_NAMES.length * 2 + SCENE_NAMES.length * 2} SVG files to assets/ and ${seasonal} to assets/seasons/`);
+console.log(`wrote ${4 + SCENE_NAMES.length * 2} SVG files to assets/ and ${seasonal} to assets/seasons/`);

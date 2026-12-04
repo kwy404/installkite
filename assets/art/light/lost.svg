@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="A lost letter stamped return to sender, caught on a weathervane while Skye looks for it">
+  <title>A lost letter stamped return to sender, caught on a weathervane while Skye looks for it</title>
+  <defs>
+    <filter id="s73" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="rgb(24 33 58)" flood-opacity="0.2"/></filter>
+    <filter id="t74" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-color="rgb(24 33 58)" flood-opacity="0.25"/></filter>
+    <pattern id="c75" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#fbfcfe"/><rect width="4.5" height="14" fill="#c62a3f"/><rect x="7" width="4.5" height="14" fill="#2350a8"/></pattern>
+    <linearGradient id="g76" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7e3f3"/><stop offset="1" stop-color="#f4efe4"/></linearGradient>
+    <radialGradient id="l77"><stop offset="0" stop-color="#e3a72b" stop-opacity=".55"/><stop offset="1" stop-color="#e3a72b" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="480" height="320" rx="22" fill="url(#g76)"/>
+  
+      
+      <g transform="translate(380 70) scale(1)" fill="#ffffff" fill-opacity="0.85"><ellipse cx="0" cy="0" rx="34" ry="12"/><circle cx="-10" cy="-8" r="13"/><circle cx="10" cy="-10" r="16"/></g>
+      <g transform="translate(90 120) scale(0.7)" fill="#ffffff" fill-opacity="0.7"><ellipse cx="0" cy="0" rx="34" ry="12"/><circle cx="-10" cy="-8" r="13"/><circle cx="10" cy="-10" r="16"/></g>
+      <path d="M0 320 V296 L22 276 L44 296 V290 H70 V262 L92 244 L114 262 V300 H138 V280 H176 V256 L196 240 L216 256 V292 H250 V270 L274 252 L298 270 V294 H330 V274 H372 V250 L392 234 L412 250 V290 H440 V268 L460 254 L480 268 V320 Z" fill="#b9c8de"/>
+    <path d="M0 320 V308 H60 V298 H120 V306 H200 V294 H300 V308 H400 V300 H480 V320 Z" fill="#a3b5d0"/>
+    <rect x="86" y="268" width="8" height="10" rx="1" fill="#e8eef7" fill-opacity="0.9"/><rect x="190" y="266" width="8" height="10" rx="1" fill="#e8eef7" fill-opacity="0.9"/><rect x="268" y="278" width="8" height="10" rx="1" fill="#e8eef7" fill-opacity="0.9"/><rect x="386" y="262" width="8" height="10" rx="1" fill="#e8eef7" fill-opacity="0.9"/><rect x="454" y="278" width="8" height="10" rx="1" fill="#e8eef7" fill-opacity="0.9"/><rect x="150" y="290" width="8" height="10" rx="1" fill="#e8eef7" fill-opacity="0.9"/><rect x="342" y="284" width="8" height="10" rx="1" fill="#e8eef7" fill-opacity="0.9"/>
+      <path d="M196 240 V96" stroke="#18213a" stroke-width="4"/>
+      <path d="M160 112 H236 M196 96 l-10 -10 h20 Z" stroke="#18213a" stroke-width="3" fill="#18213a"/>
+      <text x="152" y="128" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#18213a">W</text><text x="232" y="128" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#18213a">E</text>
+      <path d="M166 150 L226 150 L234 142 L226 134 H176 L166 142 Z" fill="#e3a72b" stroke="#18213a" stroke-width="2"/>
+      <g transform="translate(214 176) rotate(18)" filter="url(#s73)">
+    <rect x="-48" y="-30" width="96" height="60" rx="3" fill="url(#c75)"/>
+    <rect x="-44" y="-26" width="88" height="52" rx="2" fill="#fbfcfe"/>
+    <path d="M-44 -26 L0 4.8 L44 -26" fill="none" stroke="#56607a" stroke-opacity=".35" stroke-width="1.4"/>
+    <g transform="translate(33.8816 -14.576)">
+    <rect x="-8.16" y="-9.6288" width="16.32" height="19.2576" fill="#fbfcfe"/>
+    <rect x="-8.16" y="-9.6288" width="16.32" height="19.2576" fill="none" stroke="#eef2f8" stroke-width="1.6" stroke-dasharray="0.01 2.6" stroke-linecap="round"/>
+    <rect x="-6.2016" y="-7.6704" width="12.4032" height="15.3408" fill="#c62a3f"/>
+    <path d="M0 -4.236672 L3.2640000000000002 0 L0 4.236672 L-3.2640000000000002 0 Z" fill="#fbfcfe" fill-opacity=".92"/><path d="M0 4.236672 q0.9792 1.540608 0 2.6960640000000002" stroke="#fbfcfe" stroke-width="0.8" fill="none"/>
+  </g>
+    <g transform="translate(20.336000000000002 -13.270399999999999)" fill="none" stroke="#18213a" stroke-opacity=".55" stroke-width="1.3"><circle r="7.8336"/><circle r="5.548800000000001" stroke-dasharray="2 2"/><path d="M8.976 -3.2640000000000002 q2.448 -1.9584 4.896 0 t4.896 0 t4.896 0 M8.976 0 q2.448 -1.9584 4.896 0 t4.896 0 t4.896 0 M8.976 3.2640000000000002 q2.448 -1.9584 4.896 0 t4.896 0 t4.896 0"/></g>
+    <path d="M-13.440000000000001 7.199999999999999 h38.400000000000006 M-13.440000000000001 14.399999999999999 h32.64 M-13.440000000000001 21.599999999999998 h23.04" stroke="#18213a" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+      <g transform="translate(214 186) rotate(18)" fill="none" stroke="#c62a3f" stroke-width="2.4" stroke-opacity=".85"><rect x="-38" y="-6" width="76" height="22" rx="3"/></g>
+      <text transform="translate(214 186) rotate(18)" x="0" y="9" text-anchor="middle" font-family="Courier New, monospace" font-size="9" font-weight="700" fill="#c62a3f">RETURN TO SENDER</text>
+      <g transform="translate(310 144) scale(0.5)"><defs>
+    <linearGradient id="kb33" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fa6ee"/><stop offset=".55" stop-color="#3a6fd1"/><stop offset="1" stop-color="#2350a8"/></linearGradient>
+    <linearGradient id="ks34" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  
+  <rect x="-56.5" y="-56.5" width="113" height="113" rx="29" transform="translate(120 92) rotate(45)" fill="none" stroke="#ffffff" stroke-width="7"/><rect x="-56.5" y="-56.5" width="113" height="113" rx="29" transform="translate(120 92) rotate(45)" fill="none" stroke="#d23a4f" stroke-width="7" stroke-dasharray="9 9" stroke-dashoffset="0"/><rect x="-56.5" y="-56.5" width="113" height="113" rx="29" transform="translate(120 92) rotate(45)" fill="none" stroke="#2c5bb8" stroke-width="7" stroke-dasharray="9 9" stroke-dashoffset="9"/>
+  <rect x="-52" y="-52" width="104" height="104" rx="26" transform="translate(120 92) rotate(45)" fill="url(#kb33)"/>
+  <rect x="-52" y="-52" width="104" height="104" rx="26" transform="translate(120 92) rotate(45)" fill="none" stroke="#2350a8" stroke-opacity=".55" stroke-width="2.5"/>
+  <path d="M120 33 L120 151 M61 92 L179 92" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/>
+  <path d="M120 36 C103 52 84 71 66 88 C78 79 98 70 120 66 C126 56 125 45 120 36Z" fill="url(#ks34)"/>
+  <ellipse cx="102" cy="92" rx="7.5" ry="9.5" fill="#18213a"/>
+  <ellipse cx="138" cy="92" rx="7.5" ry="9.5" fill="#18213a"/>
+  <circle cx="104.5" cy="88" r="3" fill="#fff"/>
+  <circle cx="140.5" cy="88" r="3" fill="#fff"/>
+  <circle cx="100" cy="96" r="1.4" fill="#fff" fill-opacity=".8"/>
+  <circle cx="136" cy="96" r="1.4" fill="#fff" fill-opacity=".8"/>
+  <ellipse cx="88" cy="105" rx="8.5" ry="5.2" fill="#ffb3a1" fill-opacity=".85"/>
+  <ellipse cx="152" cy="105" rx="8.5" ry="5.2" fill="#ffb3a1" fill-opacity=".85"/>
+  <path d="M104 104 Q120 124 136 104 Q120 111 104 104Z" fill="#18213a"/><path d="M111 111 Q120 119 129 111 Q120 114 111 111Z" fill="#ff8f8f"/></g>
+      <path d="M384 222 C396 252 420 262 452 268" fill="none" stroke="#56607a" stroke-width="1.6"/>
+      <text x="306" y="150" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#56607a">?</text>
+</svg>

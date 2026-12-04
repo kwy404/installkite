@@ -36,7 +36,9 @@ House rules for every file: no emoji, no en or em dash characters (write an esca
 - `src/runtime/`: the browser runtime.
 - `src/cli/`: the command line.
 - `site/` and `scripts/build-docs.mjs`: the docs site, built into `docs/`.
-- `scripts/art.mjs`: the mascot, banners and icons; `npm run art` writes `assets/`, `npm run images` renders the social images with Edge headless.
+- `scripts/art.mjs` (Skye the kite) and `scripts/post-art.mjs` (the post office scenes, day and night): `npm run art` writes `assets/`. `npm run images` renders the social images from `scripts/templates/card.html` with Edge headless.
+- `scripts/glyphs.mjs`: vendors the glyphfox icons the site uses into `site/glyphs.mjs`.
+- `site/i18n/*.json`: the home page and the site chrome in English, Portuguese, Spanish and Japanese; `npm run lint` fails when a key is missing in one of them.
 
 ## Docs
 
