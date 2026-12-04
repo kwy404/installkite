@@ -28,7 +28,8 @@ for (const page of pages) {
     const samePage = url.startsWith('#');
     const rooted = url.startsWith('/installkite/');
     url = url.replace(/^\/installkite\//, '');
-    const [path, frag] = url.split('#');
+    const [withQuery, frag] = url.split('#');
+    const path = withQuery.split('?')[0];
     let file = samePage ? page : posix.normalize(rooted ? path || '.' : posix.join(dir, path || '.'));
     if (file === '.' || file.endsWith('/')) file = posix.join(file, 'index.html');
     else if (!/\.[a-z0-9]+$/i.test(file) && existsSync(join(docs, file, 'index.html'))) file = posix.join(file, 'index.html');

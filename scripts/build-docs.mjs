@@ -20,7 +20,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { DOC_SECTIONS, RECIPES, docsBody, docsJsonLd } from '../site/docs.mjs';
 import { generatorBody, generatorJsonLd } from '../site/generator.mjs';
 import { faqOf, homeBody, homeJsonLd } from '../site/home.mjs';
-import { CS_FORCE, GUIDES, HOMES, LANGS, SITE, THEME_COLOR_SYNC, esc, page, strings } from '../site/layout.mjs';
+import { CS_FORCE, GUIDES, HOMES, LANGS, SITE, THEME_COLOR_SYNC, assetVersion, esc, page, strings } from '../site/layout.mjs';
 import { UPDATED, guideBody, guideJsonLd, indexBody, indexJsonLd, notFoundBody } from '../site/pages.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -455,12 +455,21 @@ files['offline.html'] = ik
   .generateOfflinePage({ name: 'installkite', themeColor: '#2350a8', backgroundColor: '#edf1f6', icon: `data:image/png;base64,${Buffer.from(icon96.bytes).toString('base64')}` })
   .replace('<head>', `<head>${CS_FORCE}`);
 files['installkite.js'] = readFileSync(join(root, 'dist', 'installkite.min.js'), 'utf8');
+// The runtime script tag that injectHead adds asks for installkite.js with the same ?v= as the other assets.
+const withRuntimeVersion = (html) => html.replace(/(<script src="[^"]*installkite\.js)(")/g, `$1?v=${assetVersion()}$2`);
 const headOpts = (base) => ({ base, appName: 'installkite', themeColor: '#edf1f6', themeColorDark: '#0e1522', svgIcon: 'icons/icon.svg', runtime: 'installkite.js', sw: 'sw.js', runtimeAttrs: { offline: 'badge' } });
 // The theme-color metas follow the theme picked with the toggle, not only the system one.
 const syncThemeColor = (html) => html.replace(/(<meta name="theme-color"[^>]*media="\(prefers-color-scheme: dark\)">)/, `$1\n${THEME_COLOR_SYNC}`);
 for (const [name, html] of Object.entries(out)) {
   const base = name === '404.html' ? '/installkite/' : name.includes('/') ? '../' : './';
-  files[name] = syncThemeColor(ik.injectHead(html, headOpts(base)).html);
+  files[name] = withRuntimeVersion(syncThemeColor(ik.injectHead(html, headOpts(base)).html));
+}
+// The site checker page is written by hand: its script and style URLs get the same ?v= here.
+{
+  const v = assetVersion();
+  const html = readFileSync(join(docs, 'app', 'index.html'), 'utf8').replace(/(src|href)="((?:\.\.\/)?(?:seasons\.js|installkite\.js)|app\.css|app\.js|checker\.js)(\?v=[0-9a-f]{10})?"/g, `$1="$2?v=${v}"`);
+  if (!['../seasons.js', 'app.css', 'checker.js', 'app.js', '../installkite.js'].every((u) => html.includes(`"${u}?v=${v}"`))) throw new Error('docs/app/index.html asset URLs changed: update scripts/build-docs.mjs');
+  files['app/index.html'] = html;
 }
 
 // ---------- Search index, sitemap, schema ----------
@@ -608,7 +617,7 @@ const entries = Object.entries(files)
   .map(([name, content]) => ({ url: name, revision: ik.revisionOf(content) }));
 // The site checker (docs/app/, written by hand and by npm run build) opens offline too.
 for (const f of readdirSync(join(docs, 'app')).filter((f) => /\.(html|css|js)$/.test(f))) {
-  entries.push({ url: `app/${f}`, revision: ik.revisionOf(readFileSync(join(docs, 'app', f))) });
+  entries.push({ url: `app/${f}`, revision: ik.revisionOf(files[`app/${f}`] ?? readFileSync(join(docs, 'app', f))) });
 }
 entries.sort((a, b) => (a.url < b.url ? -1 : 1));
 files['sw.js'] = ik.generateServiceWorker(entries, { navigationTimeout: 2500, skipWaiting: true }, { version: ik.VERSION });

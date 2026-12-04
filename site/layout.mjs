@@ -3,10 +3,28 @@
 // switcher, the search dialog, Skye flying her letter in the margin and the
 // post office footer. Pages in pt, es and ja live one folder down, so every
 // relative URL goes through `p.root`. Used by scripts/build-docs.mjs.
-import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
 import { icon, sprite } from './ui.mjs';
 
 export const SITE = 'https://kwy404.github.io/installkite/';
+
+// Pages ask for their scripts and stylesheets with ?v=<hash of the asset sources>, so a browser
+// never mixes a cached old site.js with a new page. The runtime (installkite.js) and the checker in
+// docs/app/ are part of it. Stamps and CRLF line endings do not change the hash.
+const ASSET_SOURCES = ['site/static/site.css', 'site/static/site.js', 'site/static/seasons.js', 'site/static/generator.js', 'dist/installkite.min.js', 'docs/app/app.css', 'docs/app/app.js', 'docs/app/checker.js'];
+let version;
+export function assetVersion() {
+  if (version) return version;
+  const root = new URL('../', import.meta.url);
+  const h = createHash('sha256');
+  for (const rel of ASSET_SOURCES) {
+    const file = new URL(rel, root);
+    if (existsSync(file)) h.update(readFileSync(file, 'utf8').replace(/\r\n/g, '\n'));
+  }
+  version = h.digest('hex').slice(0, 10);
+  return version;
+}
 export const VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
 export const MONSOON_CSS = 'https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css';
 export const VOODOO_JS = 'https://cdn.jsdelivr.net/npm/voodoojs@1.1.0/dist/voodoo.full.min.js';
@@ -73,7 +91,7 @@ export function head(p) {
   const url = SITE + (p.path || '');
   const ld = p.jsonld ? `\n<script type="application/ld+json">\n${JSON.stringify(p.jsonld, null, 2)}\n</script>` : '';
   // Page modules that register Voodoo globals start Voodoo themselves (data-start-later).
-  const extra = (p.scripts || []).map((s) => `\n<script type="module" src="${R}${s}" data-start-later></script>`).join('');
+  const extra = (p.scripts || []).map((s) => `\n<script type="module" src="${R}${s}?v=${assetVersion()}" data-start-later></script>`).join('');
   const alts = p.alternates
     ? `${Object.entries(p.alternates)
         .map(([l, path]) => `\n<link rel="alternate" hreflang="${strings(l).htmlLang}" href="${SITE}${path}">`)
@@ -92,7 +110,7 @@ export function head(p) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 ${THEME_SNIPPET}${p.redirect ? `\n${LANG_REDIRECT}` : ''}
-<script src="${R}seasons.js"></script>
+<script src="${R}seasons.js?v=${assetVersion()}"></script>
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.description)}">
 ${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}${alts}
@@ -116,9 +134,9 @@ ${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${MONSOON_CSS}">
 <link rel="stylesheet" href="${FONTS}">
-<link rel="stylesheet" href="${R}site.css">
+<link rel="stylesheet" href="${R}site.css?v=${assetVersion()}">
 <script src="${VOODOO_JS}" data-manual defer></script>
-<script type="module" src="${R}site.js"></script>${extra}${ld}
+<script type="module" src="${R}site.js?v=${assetVersion()}"></script>${extra}${ld}
 </head>`;
 }
 
