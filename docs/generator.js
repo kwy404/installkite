@@ -17,7 +17,7 @@ const G = V.reactive({
   name: 'My App',
   shortName: 'My App',
   description: '',
-  theme: '#e0552f',
+  theme: '#2350a8',
   bg: '#ffffff',
   display: 'standalone',
   startUrl: './',
@@ -33,7 +33,13 @@ const G = V.reactive({
   over: false,
   splashInk: '#111827',
   themeInk: '#ffffff',
+  tab: 0,
+  pick: '',
+  swatch: 0,
 });
+
+// The colors offered by the custom color picker (the hex field takes any other).
+const SWATCHES = ['#2350a8', '#c62a3f', '#2c7a56', '#e3a72b', '#e0552f', '#7d45e8', '#0f766e', '#db2777', '#18213a', '#475569', '#ffffff', '#edf1f6', '#fde5cf', '#fef3c7', '#dcfce7', '#111827'];
 
 let source = null; // { draw(ctx, x, y, w, h), svgText?, w, h }
 let analysis = { radius: 0.5, tile: null, bounds: { x: 0, y: 0, w: 1, h: 1 } };
@@ -201,7 +207,7 @@ function manifest() {
   if (source?.svgText) icons.push({ src: p('icon.svg'), sizes: 'any', type: 'image/svg+xml', purpose: 'any' });
   const m = { id: G.startUrl || './', name: G.name || 'My App', short_name: G.shortName || G.name || 'App' };
   if (G.description) m.description = G.description;
-  Object.assign(m, { start_url: G.startUrl || './', scope: './', display: G.display, theme_color: hex(G.theme, '#e0552f'), background_color: hex(G.bg, '#ffffff'), icons });
+  Object.assign(m, { start_url: G.startUrl || './', scope: './', display: G.display, theme_color: hex(G.theme, '#2350a8'), background_color: hex(G.bg, '#ffffff'), icons });
   return m;
 }
 
@@ -210,7 +216,7 @@ function headTags() {
   const p = (f) => `/${dir ? `${dir}/` : ''}${f}`;
   return [
     '<link rel="manifest" href="/manifest.webmanifest">',
-    `<meta name="theme-color" content="${hex(G.theme, '#e0552f')}">`,
+    `<meta name="theme-color" content="${hex(G.theme, '#2350a8')}">`,
     '<link rel="icon" href="/favicon.ico" sizes="48x48">',
     source?.svgText ? `<link rel="icon" href="${p('icon.svg')}" type="image/svg+xml">` : '<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">',
     '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
@@ -406,8 +412,8 @@ async function sample() {
   G.name = 'Skye Weather';
   G.shortName = 'Skye';
   G.description = 'Kite friendly forecasts';
-  G.theme = '#e0552f';
-  G.bg = '#fde5cf';
+  G.theme = '#2350a8';
+  G.bg = '#edf1f6';
   await useSvg(await res.text(), 'skye.svg');
 }
 
@@ -445,13 +451,103 @@ if (drop) {
   });
 }
 
+// ---------- Custom controls: slider, segmented control, tabs, color picker ----------
+// Each follows the WAI-ARIA pattern for its role (slider, radiogroup, tablist, listbox).
+
+function setPadPercent(v) {
+  G.pad = Math.max(40, Math.min(100, Math.round(v))) / 100;
+  G.autoPad = false;
+}
+function padKey(e) {
+  const now = Math.round(G.pad * 100);
+  const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[e.key];
+  if (step) setPadPercent(now + step);
+  else if (e.key === 'Home') setPadPercent(40);
+  else if (e.key === 'End') setPadPercent(100);
+  else return;
+  e.preventDefault();
+}
+function padDown(e) {
+  const box = e.currentTarget;
+  const track = box.querySelector('.ik-slider-track').getBoundingClientRect();
+  const at = (x) => setPadPercent(40 + ((x - track.left) / track.width) * 60);
+  at(e.clientX);
+  box.querySelector('[role="slider"]').focus();
+  const move = (ev) => at(ev.clientX);
+  const up = () => {
+    window.removeEventListener('pointermove', move);
+    window.removeEventListener('pointerup', up);
+  };
+  window.addEventListener('pointermove', move);
+  window.addEventListener('pointerup', up);
+  e.preventDefault();
+}
+/** Arrow keys move between the items of a radio group or a tab list. */
+function roving(e, items, current, apply) {
+  const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+  let i = current;
+  if (keys[e.key]) i = (current + keys[e.key] + items.length) % items.length;
+  else if (e.key === 'Home') i = 0;
+  else if (e.key === 'End') i = items.length - 1;
+  else return;
+  e.preventDefault();
+  apply(i);
+  requestAnimationFrame(() => items[i].focus());
+}
+const DISPLAYS = ['standalone', 'fullscreen', 'minimal-ui'];
+function segKey(e) {
+  const items = [...e.currentTarget.parentElement.children];
+  roving(e, items, DISPLAYS.indexOf(G.display), (i) => (G.display = DISPLAYS[i]));
+}
+function tabKey(e) {
+  const items = [...e.currentTarget.parentElement.children];
+  roving(e, items, G.tab, (i) => (G.tab = i));
+}
+function openPick(field) {
+  if (G.pick === field) {
+    G.pick = '';
+    return;
+  }
+  G.pick = field;
+  G.swatch = Math.max(0, SWATCHES.indexOf(String(G[field]).toLowerCase()));
+  requestAnimationFrame(() => $(`#g-${field === 'theme' ? 'theme' : 'bg'}`)?.parentElement.querySelector('[role="listbox"]')?.focus());
+}
+function closePick(id) {
+  G.pick = '';
+  $(`#${id}`)?.focus();
+}
+function setColor(field, c, id) {
+  G[field] = c;
+  closePick(id);
+}
+function swatchKey(e, field, id) {
+  const cols = 4;
+  const move = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[e.key];
+  if (move) G.swatch = (G.swatch + move + SWATCHES.length) % SWATCHES.length;
+  else if (e.key === 'Home') G.swatch = 0;
+  else if (e.key === 'End') G.swatch = SWATCHES.length - 1;
+  else if (e.key === 'Enter' || e.key === ' ') setColor(field, SWATCHES[G.swatch], id);
+  else if (e.key === 'Escape' || e.key === 'Tab') {
+    if (e.key === 'Escape') closePick(id);
+    else G.pick = '';
+    if (e.key === 'Escape') e.preventDefault();
+    return;
+  } else return;
+  e.preventDefault();
+}
+
 Object.assign(V.config.globals, {
   G,
+  SWATCHES,
   sample,
   downloadZip,
-  setPad(e) {
-    G.pad = Number(e.target.value) / 100;
-    G.autoPad = false;
-  },
+  padKey,
+  padDown,
+  segKey,
+  tabKey,
+  openPick,
+  closePick,
+  setColor,
+  swatchKey,
 });
 window.__ikStart?.();

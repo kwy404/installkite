@@ -2,16 +2,18 @@
 // (https://kwy404.github.io/Voodoo.js/). Voodoo is loaded with data-manual:
 // this module publishes reactive stores and helpers on V.config.globals,
 // then starts Voodoo. Pages declare behavior in HTML (v-data, @click,
-// v-model, v-show, v-copy-from, v-theme-toggle, v-hotkey). Plain JavaScript
-// is used where Voodoo cannot help: the before and after timeline, the
-// search index, Skye on her scroll string, the seasonal decorations, the
-// reading progress bar and the docs scroll spy.
+// v-model, v-show, v-copy-from, v-theme-toggle, v-hotkey, v-click-outside).
+// Plain JavaScript is used where Voodoo cannot help: the before and after
+// timeline, the search index, Skye flying her letter in the margin, the
+// seasonal decorations, the reading progress bar and the docs scroll spy.
+// The strings of the page language come from the #ik-strings JSON island.
 
 const V = window.V;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+const T = JSON.parse(document.getElementById('ik-strings')?.textContent || '{}');
 const S = V.reactive({ ready: 0 });
 // Search results link relative to the site root (the folder of this script),
 // so they also work from the 404 page, which is served at any depth.
@@ -24,7 +26,7 @@ let index = [];
 let loading = null;
 function loadSearch() {
   if (!loading) {
-    loading = fetch(link('search.json'))
+    loading = fetch(link(T.lang && T.lang !== 'en' ? `search-${T.lang}.json` : 'search.json'))
       .then((r) => r.json())
       .then((j) => {
         index = j.map((e) => ({ ...e, hay: `${e.title} ${e.sub} ${e.kind}`.toLowerCase() }));
@@ -116,7 +118,7 @@ function baShow(which) {
   H.baPlay = false;
   baStop();
   baSet(which === 'after' ? 4 : 0);
-  H.say = which === 'after' ? 'After: Acme Bakery runs as an app in its own window, with no address bar.' : 'Before: Acme Bakery is a page in a browser tab.';
+  H.say = which === 'after' ? T.ba?.sayAfter : T.ba?.sayBefore;
 }
 function baToggle() {
   H.baPlay = !H.baPlay;
@@ -148,11 +150,11 @@ function dressSkye(on) {
     if (!img.dataset.plain) img.dataset.plain = img.getAttribute('src');
     img.src = on ? seasonArt(img.dataset.seasonArt) : img.dataset.plain;
   }
-  for (const img of $$('.brand img, .skye-kite')) {
+  for (const img of $$('.ik-brand img, .ik-fly-kite')) {
     if (!img.dataset.plain) img.dataset.plain = img.getAttribute('src');
     img.src = on ? seasonArt('head') : img.dataset.plain;
   }
-  const top = $('.hero, .page-head, .nf');
+  const top = $('.ik-hero, .page-head, .nf');
   let accent = $('.season-accent');
   if (on && top && !accent) {
     accent = document.createElement('span');
@@ -177,7 +179,7 @@ const PARTICLES = {
 let fx = null;
 function startParticles() {
   const cfg = PARTICLES[SEASON.id];
-  const host = $('.hero, .page-head, .nf');
+  const host = $('.ik-hero, .page-head, .nf');
   if (!cfg || !host || reduced || fx) return;
   const canvas = document.createElement('canvas');
   canvas.className = 'season-fx';
@@ -323,17 +325,20 @@ function seasonChip() {
   const chip = document.createElement('div');
   chip.className = 'season-chip';
   chip.setAttribute('role', 'group');
-  chip.setAttribute('aria-label', 'Seasonal theme');
+  chip.setAttribute('aria-label', T.season || 'Seasonal theme');
   const ic = SEASON_ICON[SEASON.id];
   chip.innerHTML = `<span class="season-ic" aria-hidden="true"><img class="art-light" src="${seasonArt(`icon-${ic}`)}" width="28" height="28" alt=""><img class="art-dark" src="${seasonArt(`icon-${ic}-dark`)}" width="28" height="28" alt="" loading="lazy"></span><span class="season-name"></span><button type="button" class="season-switch" role="switch"><span class="sr-only"></span></button>`;
   const name = $('.season-name', chip);
   const sw = $('.season-switch', chip);
-  name.textContent = SEASON.label();
-  $('.sr-only', sw).textContent = SEASON.label();
+  const br = /^pt-br\b/i.test(navigator.language || '') || T.lang === 'pt';
+  const seasonName = (T.seasonNames && T.seasonNames[SEASON.id === 'junina' && br ? 'junina-br' : SEASON.id]) || SEASON.label();
+  const say = (tpl, fallback) => (tpl ? tpl.replace('$name', seasonName) : fallback);
+  name.textContent = seasonName;
+  $('.sr-only', sw).textContent = seasonName;
   const sync = () => {
     const on = !!SEASON.active;
     sw.setAttribute('aria-checked', String(on));
-    sw.title = on ? `Turn off ${SEASON.label()}` : `Turn on ${SEASON.label()}`;
+    sw.title = on ? say(T.seasonOff, `Turn off ${seasonName}`) : say(T.seasonOn, `Turn on ${seasonName}`);
     chip.classList.toggle('is-off', !on);
   };
   sw.addEventListener('click', () => {
@@ -366,22 +371,52 @@ function pick(i) {
   }
 }
 function cutChanged() {
-  H.say = H.cut
-    ? 'String cut, no network. The app still opens from the precache. Open Specials, a page this phone never visited.'
-    : 'String tied again. Pages load fresh from the network.';
+  H.say = H.cut ? T.offline?.sayCut : T.offline?.sayTied;
 }
 V.effect(() => {
-  if (H.cut && H.page === 'specials') H.say = 'A page that was never cached shows the offline page, with the pages saved on this device.';
+  if (H.cut && H.page === 'specials') H.say = T.offline?.saySpecials;
 });
+
+// ---------- The language switcher (a listbox, WAI-ARIA) ----------
+
+const L = V.reactive({ open: false, active: 0 });
+const LANG_CODES = ['en', 'pt', 'es', 'ja'];
+const langList = () => $('#lang-list');
+function langOpen() {
+  L.active = Math.max(0, LANG_CODES.indexOf(T.lang || 'en'));
+  L.open = true;
+  requestAnimationFrame(() => langList()?.focus());
+}
+function langClose(refocus) {
+  if (!L.open) return;
+  L.open = false;
+  if (refocus) $('#lang-btn')?.focus();
+}
+function langToggle() {
+  if (L.open) langClose(true);
+  else langOpen();
+}
+function langGo(i) {
+  const opt = $(`#lang-${LANG_CODES[i]}`);
+  if (!opt) return;
+  try {
+    localStorage.setItem('ik:lang', LANG_CODES[i]);
+  } catch {
+    /* storage blocked */
+  }
+  L.open = false;
+  if (LANG_CODES[i] === T.lang) $('#lang-btn')?.focus();
+  else location.href = opt.dataset.href + location.hash;
+}
 
 // ---------- Skye on her string, in the margin of wide screens ----------
 
-const fly = $('.skye-fly');
+const fly = $('.ik-fly');
 if (fly && !reduced) {
-  const kite = $('.skye-kite', fly);
-  const path = $('.skye-string path', fly);
-  const head = $('.hero, .page-head, .nf');
-  const foot = $('.site-foot');
+  const kite = $('.ik-fly-kite', fly);
+  const path = $('.ik-fly-path path', fly);
+  const head = $('.ik-hero, .page-head, .nf');
+  const foot = $('.ik-foot');
   const pos = { x: 0, y: 0, r: 0 };
   let target = { x: 0, y: 0, r: 0 };
   let lastY = window.scrollY;
@@ -473,6 +508,12 @@ if (spyLinks.length && 'IntersectionObserver' in window) {
 Object.assign(V.config.globals, {
   S,
   H,
+  L,
+  kind: (k) => (T.kinds && T.kinds[k]) || k,
+  langOpen,
+  langClose,
+  langToggle,
+  langGo,
   hits: (q) => hits(q),
   link,
   go(q, sel) {
