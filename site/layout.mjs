@@ -198,7 +198,7 @@ export function topbar(p) {
       <button type="button" class="ik-install-site" data-installkite-install hidden>${icon('download')}<span>${esc(T.chrome.install)}</span></button>
       <button type="button" class="ik-search-btn" data-search-open v-hotkey="mod+k" aria-haspopup="dialog" aria-label="${esc(T.chrome.searchAria)}">${icon('search')}<span class="ik-search-label">${esc(T.chrome.search)}</span><kbd class="kbd kbd-sm">Ctrl K</kbd></button>
       ${langSwitch(p)}
-      <a href="${GITHUB}" class="ik-icon-btn ik-hide-sm" aria-label="${esc(T.chrome.github)}">${icon('github')}</a>
+      <a class="ik-icon-btn ik-hide-sm" href="https://github.com/sponsors/kwy404" rel="noopener" aria-label="Sponsor" title="Sponsor"><svg class="ic" viewBox="0 0 24 24" style="fill:#ea4aaa;stroke:none" aria-hidden="true" focusable="false"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.2 0 4 1.2 5.4 3.1 1.4-1.9 3.2-3.1 5.4-3.1 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg></a><a href="${GITHUB}" class="ik-icon-btn ik-hide-sm" aria-label="${esc(T.chrome.github)}">${icon('github')}</a>
       <button type="button" class="ik-icon-btn ik-theme-btn" v-theme-toggle aria-label="${esc(T.chrome.theme)}" title="${esc(T.chrome.theme)}">${icon('sun', 'ic ti-light')}${icon('moon', 'ic ti-dark')}</button>
       <button type="button" class="ik-icon-btn ik-nav-btn" aria-controls="topnav" :aria-expanded="open ? 'true' : 'false'" aria-expanded="false" @click="open = !open" aria-label="${esc(T.chrome.menu)}">${icon('menu')}</button>
     </div>
